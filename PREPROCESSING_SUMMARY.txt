@@ -1,0 +1,214 @@
+PREPROCESSING STATUS AND SUMMARY
+Project: Lightweight Explainable AI for Network Intrusion and Anomaly Detection
+Date frozen: 2026-11-12
+
+==============================================================================
+1. FREEZE STATUS
+==============================================================================
+All four datasets are preprocessed, verified, and FROZEN for model training.
+
+Rule: Do NOT re-run prep_*.py unless you intentionally regenerate everything.
+Use data_loader.py to load the frozen splits below.
+
+Split overlap check (exact feature-row hash overlap):
+  botiot : train-test=0, train-val=0, val-test=0
+  cic    : train-test=0, train-val=0, val-test=0
+  nbaiot : train-test=0, train-val=0, val-test=0
+  iot23  : train-test=0, train-val=0, val-test=0
+
+Note: An earlier IoT-23 verify report showed ~550 train-test overlaps.
+That was fixed by removing conflicting-label feature patterns after Stage-2.
+Current IoT-23 shapes match the cleaned files (train 176662 / val 35420 / test 36937).
+
+Processed folders:
+  processed/botiot/
+  processed/cic_iiot_2025/
+  processed/nbaiot/
+  processed/iot23/
+
+Each folder contains:
+  train.parquet, val.parquet, test.parquet
+  scaler.pkl, label_encoder.pkl, feature_info.pkl
+  (+ dataset / family / subcategory encoders where applicable)
+
+
+==============================================================================
+2. LOCKED LABEL SCHEMES (for upcoming experiments)
+==============================================================================
+
+Dataset   | Primary task (recommended) | Secondary / ablation
+----------+----------------------------+---------------------------------------
+Bot-IoT   | multi4 (y_multi4)          | binary; multi (5-class); sub
+CIC-IIoT  | multi (y_multi)            | binary
+N-BaIoT   | family (y_family)          | binary; avoid full 11-class as primary
+IoT-23    | multi (y_multi)            | binary
+
+Details:
+
+Bot-IoT
+  y_binary : Normal vs Attack
+  y_multi  : DDoS, DoS, Normal, Reconnaissance, Theft  (5-class)
+  y_multi4 : DoS_DDoS, Normal, Reconnaissance, Theft   (DoS+DDoS merged)
+  y_sub    : category|subcategory groups
+  Reason for multi4 primary: 5-class RF baseline confuses DoS vs DDoS (~68% acc);
+  merged 4-class baseline ~98.8% accuracy / ~0.91 macro-F1.
+
+CIC-IIoT-2025
+  y_binary : benign vs attack
+  y_multi  : benign, bruteforce, ddos, dos, malware, mitm, recon, web
+  Reason: strong 8-class baseline (~97% acc / ~0.96 macro-F1); keep as primary.
+
+N-BaIoT
+  y_binary : benign vs attack
+  y_family : benign, gafgyt, mirai
+  y_multi  : 11 fine-grained botnet labels
+  Reason: after dedup, gafgyt_tcp / gafgyt_udp have almost no usable rows.
+  Use family-level or binary for main runs; 11-class only as ablation.
+
+IoT-23
+  y_binary : Benign vs Attack
+  y_multi  : Attack, Benign, C&C, DDoS, Okiru, PortScan
+  Reason: balanced multi-class coverage with clean splits after conflict purge.
+
+
+==============================================================================
+3. PREPROCESSING SUMMARY (for report Sections 5–6)
+==============================================================================
+
+Common pipeline applied per dataset:
+  1. Load raw / sampled traffic
+  2. Remove conflicting-label duplicates and exact duplicates
+  3. Time-blocked or file-blocked train/val/test split (~70/15/15)
+  4. Embargo / purge rows near split boundaries where applicable
+  5. Feature engineering / encoding
+  6. Drop constant and highly correlated features (|r| > 0.95)
+  7. log1p on strongly skewed non-negative features (fit decisions on train)
+  8. StandardScaler fitted on train only; applied to val/test
+  9. Save scaled features + labels as parquet; save scaler/encoders
+
+-----------------------------------------------------------------------------
+Bot-IoT
+-----------------------------------------------------------------------------
+Source: UNSW Bot-IoT (sampled / cleaned subset)
+Scripts: prep_botiot_stage1.py, prep_botiot_stage2.py
+
+After cleaning / final-feature conflict removal:
+  train 41,324 | val 8,207 | test 8,231
+  Features: 35
+  Classes (5): DDoS, DoS, Normal, Reconnaissance, Theft
+  Classes (4): DoS_DDoS, Normal, Reconnaissance, Theft
+  Train binary balance: attack 38,651 | normal 2,673
+  Split: time-ordered per subcategory with embargo
+  Baseline RF: 5-class ~68.4% acc; 4-class ~98.8% acc; binary ~99.8%
+
+-----------------------------------------------------------------------------
+CIC-IIoT-2025
+-----------------------------------------------------------------------------
+Source: Kaggle CIC-IIoT-2025 combined dataset
+Script: prep_cic.py
+
+After cleaning:
+  Loaded 685,671 -> kept 431,572 after conflict/duplicate removal
+  Final saved: train 288,842 | val 51,802 | test 64,308
+  Features: 65
+  Classes (8): benign, bruteforce, ddos, dos, malware, mitm, recon, web
+  Train binary balance: attack 163,518 | benign 125,324
+  Split: time-blocked per capture run with overlapping-window purge
+  Baseline RF: multi-class ~97.0% acc / macro-F1 ~0.96; binary ~98.7%
+
+-----------------------------------------------------------------------------
+N-BaIoT
+-----------------------------------------------------------------------------
+Source: UCI N-BaIoT (9 devices, Mirai / BASHLITE-Gafgyt)
+Script: prep_nbaiot.py
+
+After per-file cap, dedup, and cleaning:
+  Raw ~7.06M rows -> cleaned 750,068
+  Final saved: train 517,540 | val 97,511 | test 105,006
+  Features: 41
+  Fine classes (11): benign + gafgyt_* + mirai_*
+  Family classes (3): benign, gafgyt, mirai
+  Caveat: gafgyt_tcp / gafgyt_udp nearly eliminated by dedup (very few unique rows)
+  Train binary balance: attack 362,456 | benign 155,084
+  Split: order-blocked per device/file with embargo
+  Baseline RF: 11-class ~97.0% acc but weak rare classes; binary ~99.97%
+
+-----------------------------------------------------------------------------
+IoT-23
+-----------------------------------------------------------------------------
+Source: Stratosphere IoT-23 (small labelled set / Zeek conn features)
+Scripts: prep_iot23_stage1.py, prep_iot23_stage2.py (+ post conflict purge)
+
+After cleaning and final conflict-pattern removal:
+  train 176,662 | val 35,420 | test 36,937
+  Features: 42
+  Classes (6): Attack, Benign, C&C, DDoS, Okiru, PortScan
+  Train binary balance: attack 126,520 | benign 50,142
+  Split: time-blocked per capture/class with embargo, then conflict purge
+  Baseline RF (earlier verify, pre-final numbers): multi ~96.9%; binary ~97.5%
+  Leave-one-capture-out showed uneven generalisation (expected; report later)
+
+
+==============================================================================
+4. CROSS-DATASET LABEL HARMONIZATION (DONE)
+==============================================================================
+Status: DONE (features/splits unchanged; added y_harmonized only)
+
+Shared coarse classes (same IDs on all datasets):
+  0 Benign
+  1 DoS_DDoS
+  2 Recon_Scan
+  3 Botnet_Malware
+  4 Other
+
+Mapping summary:
+  Bot-IoT : Normal->Benign; DoS/DDoS->DoS_DDoS; Reconnaissance->Recon_Scan; Theft->Other
+  CIC     : benign->Benign; dos/ddos->DoS_DDoS; recon->Recon_Scan; malware->Botnet_Malware;
+            bruteforce/mitm/web->Other
+  N-BaIoT : benign->Benign; *_scan->Recon_Scan; other Mirai/Gafgyt floods->DoS_DDoS
+  IoT-23  : Benign->Benign; DDoS->DoS_DDoS; PortScan->Recon_Scan;
+            Attack/C&C/Okiru->Botnet_Malware
+
+Artifacts:
+  label_harmonization.py
+  processed/harmonized_label_scheme.pkl
+  processed/*/harmonized_classes.pkl
+  processed/*/harmonized_mapping.pkl
+  y_harmonized column in each train/val/test.parquet
+
+Important:
+  Label harmonization does NOT make feature spaces identical.
+  Do not concatenate X across datasets for training without a separate feature-alignment step.
+  Use task="harmonized" for comparable class semantics / reporting across datasets.
+
+
+==============================================================================
+5. FILES TO USE FROM HERE
+==============================================================================
+  data_loader.py              <- load any frozen dataset / task
+  label_harmonization.py      <- (already run) create y_harmonized
+  PREPROCESSING_SUMMARY.txt   <- this file (report + freeze notes)
+
+Quick check:
+  python data_loader.py
+
+Example:
+  from data_loader import load_dataset
+  data = load_dataset("botiot", task="multi4")
+  data = load_dataset("cic", task="multi")
+  data = load_dataset("nbaiot", task="family")
+  data = load_dataset("iot23", task="multi")
+  data = load_dataset("cic", task="harmonized")  # shared 5-class labels
+
+
+==============================================================================
+6. STOP POINT
+==============================================================================
+Steps 1–4 complete + label harmonization:
+  [x] Freeze preprocessing
+  [x] Lock label schemes
+  [x] Preprocessing summary for report
+  [x] Common data loader
+  [x] Cross-dataset label harmonization
+
+Next (later, NOT now): teacher-model training (Step 5).
