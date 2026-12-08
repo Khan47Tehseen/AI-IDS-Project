@@ -1,0 +1,15 @@
+{
+  "dataset": "nbaiot",
+  "model": "mobilenet",
+  "n_features": 41,
+  "n_classes": 3,
+  "params": 133763,
+  "train_seconds": 70.41,
+  "latency_ms_per_sample": 0.00631,
+  "val_f1_macro_best": 0.9996,
+  "test_accuracy": 0.9998,
+  "test_precision_macro": 0.9998,
+  "test_recall_macro": 0.9996,
+  "test_f1_macro": 0.9997,
+  "ckpt": "/kaggle/working/teacher_results/nbaiot/mobilenet/teacher.pt"
+}

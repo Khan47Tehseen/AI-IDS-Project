@@ -1,8 +1,23 @@
+# Large raw downloads (keep local only; ~27GB)
 data/
-processed/
+
+# Python / env
 __pycache__/
 *.pyc
+*.pyo
 venv/
 .venv/
 .env
 .ipynb_checkpoints/
+
+# Temporary Kaggle upload artifacts (do not commit)
+kaggle_ids_data/
+kaggle_ids_data_nbaiot_iot23/
+kaggle_ids_data.zip
+kaggle_ids_data_nbaiot_iot23.zip
+*_report.txt
+
+# Processed intermediates (if regenerated)
+processed/**/raw_sample/
+processed/**/before_dedup/
+processed/**/*_cleaned.parquet

@@ -1,0 +1,15 @@
+{
+  "dataset": "botiot",
+  "model": "mobilenet",
+  "n_features": 35,
+  "n_classes": 4,
+  "params": 134020,
+  "train_seconds": 40.57,
+  "latency_ms_per_sample": 0.0058,
+  "val_f1_macro_best": 0.9919,
+  "test_accuracy": 0.9876,
+  "test_precision_macro": 0.965,
+  "test_recall_macro": 0.8719,
+  "test_f1_macro": 0.911,
+  "ckpt": "/kaggle/working/teacher_results/botiot/mobilenet/teacher.pt"
+}

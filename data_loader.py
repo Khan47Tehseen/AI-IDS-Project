@@ -86,6 +86,7 @@ def load_dataset(
     *,
     include_meta: bool = False,
     as_numpy: bool = True,
+    train_version: str = "original",
 ) -> dict[str, Any]:
     """
     Load train/val/test splits for one frozen preprocessed dataset.
@@ -101,13 +102,16 @@ def load_dataset(
         If True and meta_*.parquet exist, include them.
     as_numpy : bool
         If True, return X/y as numpy arrays; else pandas.
+    train_version : str
+        "original" -> train.parquet
+        "n100k"    -> train_n100k.parquet (stratified train-only resample to 100k)
 
     Returns
     -------
     dict with keys:
         X_train, y_train, X_val, y_val, X_test, y_test,
         features, class_names, task, dataset, path,
-        scaler, label_encoder, feature_info
+        scaler, label_encoder, feature_info, train_version
         (+ meta_train/val/test if include_meta)
     """
     key = name.strip().lower()
@@ -115,8 +119,16 @@ def load_dataset(
         raise ValueError(f"Unknown dataset '{name}'. Choose from: {list_datasets()}")
 
     path = DATASETS[key]
-    for split in ("train", "val", "test"):
-        f = path / f"{split}.parquet"
+    train_version = train_version.strip().lower()
+    train_file = {
+        "original": "train.parquet",
+        "n100k": "train_n100k.parquet",
+    }.get(train_version)
+    if train_file is None:
+        raise ValueError("train_version must be 'original' or 'n100k'")
+
+    for split_name, fname in (("train", train_file), ("val", "val.parquet"), ("test", "test.parquet")):
+        f = path / fname
         if not f.exists():
             raise FileNotFoundError(f"Missing {f}")
 
@@ -125,7 +137,7 @@ def load_dataset(
         raise ValueError(f"Unknown task '{task}'. Choose from: {sorted(TASK_COLUMNS)}")
 
     y_col = TASK_COLUMNS[task]
-    train = pd.read_parquet(path / "train.parquet")
+    train = pd.read_parquet(path / train_file)
     val = pd.read_parquet(path / "val.parquet")
     test = pd.read_parquet(path / "test.parquet")
 
@@ -164,6 +176,7 @@ def load_dataset(
         "path": path,
         "task": task,
         "y_column": y_col,
+        "train_version": train_version,
         "features": features,
         "n_features": len(features),
         "class_names": _class_names(path, task, label_encoder),
@@ -179,8 +192,16 @@ def load_dataset(
     }
 
     if include_meta:
-        for split in ("train", "val", "test"):
-            mp = path / f"meta_{split}.parquet"
+        meta_train_name = (
+            "meta_train_n100k.parquet" if train_version == "n100k" else "meta_train.parquet"
+        )
+        meta_map = {
+            "train": meta_train_name,
+            "val": "meta_val.parquet",
+            "test": "meta_test.parquet",
+        }
+        for split, fname in meta_map.items():
+            mp = path / fname
             out[f"meta_{split}"] = pd.read_parquet(mp) if mp.exists() else None
 
     return out
