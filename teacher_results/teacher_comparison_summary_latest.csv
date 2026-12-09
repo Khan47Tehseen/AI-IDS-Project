@@ -1,7 +1,0 @@
-dataset,model,n_features,n_classes,params,train_seconds,latency_ms_per_sample,val_f1_macro_best,test_accuracy,test_precision_macro,test_recall_macro,test_f1_macro,ckpt
-nbaiot,mobilenet,41,3,133763,70.41,0.00631,0.9996,0.9998,0.9998,0.9996,0.9997,/kaggle/working/teacher_results/nbaiot/mobilenet/teacher.pt
-nbaiot,cnn1d,41,3,174211,46.95,0.00297,0.9995,0.9997,0.9996,0.9993,0.9994,/kaggle/working/teacher_results/nbaiot/cnn1d/teacher.pt
-nbaiot,mrmld,41,3,678595,220.67,0.02743,0.9997,0.9996,0.9994,0.9994,0.9994,/kaggle/working/teacher_results/nbaiot/mrmld/teacher.pt
-iot23,mobilenet,42,6,134534,45.04,0.00649,0.9825,0.9859,0.9797,0.9825,0.9809,/kaggle/working/teacher_results/iot23/mobilenet/teacher.pt
-iot23,cnn1d,42,6,174598,27.86,0.00268,0.9451,0.9347,0.9169,0.951,0.9256,/kaggle/working/teacher_results/iot23/cnn1d/teacher.pt
-iot23,mrmld,42,6,678982,192.22,0.02734,0.9836,0.9872,0.9807,0.9837,0.982,/kaggle/working/teacher_results/iot23/mrmld/teacher.pt

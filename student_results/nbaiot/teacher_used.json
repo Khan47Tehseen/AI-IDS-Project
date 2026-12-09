@@ -1,0 +1,13 @@
+{
+  "dataset": "nbaiot",
+  "teacher": "mobilenet",
+  "ckpt": "C:\\Users\\hudab\\OneDrive\\Desktop\\AI-IDS-Project-1\\teacher_results\\nbaiot\\mobilenet\\teacher.pt",
+  "teacher_test_f1_macro": 0.9996,
+  "class_names": [
+    "benign",
+    "gafgyt",
+    "mirai"
+  ],
+  "n_train_expanded": 269959,
+  "temperature": 2.0
+}

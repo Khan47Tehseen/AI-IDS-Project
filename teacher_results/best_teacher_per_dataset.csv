@@ -1,0 +1,5 @@
+dataset,model,n_features,n_classes,params,model_size_mb,inference_ms_per_sample,train_seconds,val_f1_macro_best,val_false_alarm_rate,test_accuracy,test_precision_macro,test_recall_macro,test_f1_macro,test_false_alarm_rate,test_false_alarms,test_benign_support,ckpt
+botiot,cnn1d,35,4,174340,0.676,0.00234,24.1,0.9893,0.003617,0.9932,0.9768,0.9372,0.9555,0.0,0,572,/kaggle/working/teacher_results/botiot/cnn1d/teacher.pt
+cic,mobilenet,65,8,135048,0.537,0.00854,60.24,0.9499,0.018663,0.9578,0.9264,0.9594,0.9414,0.020449,550,26896,/kaggle/working/teacher_results/cic/mobilenet/teacher.pt
+iot23,mobilenet,42,6,134534,0.535,0.00674,46.84,0.9833,0.012921,0.9863,0.9804,0.9825,0.9813,0.014753,156,10574,/kaggle/working/teacher_results/iot23/mobilenet/teacher.pt
+nbaiot,mobilenet,41,3,133763,0.532,0.00674,55.97,0.9997,0.000137,0.9998,0.9997,0.9995,0.9996,6.4e-05,2,31465,/kaggle/working/teacher_results/nbaiot/mobilenet/teacher.pt

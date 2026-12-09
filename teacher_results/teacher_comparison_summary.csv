@@ -1,0 +1,13 @@
+dataset,model,n_features,n_classes,params,model_size_mb,inference_ms_per_sample,train_seconds,val_f1_macro_best,val_false_alarm_rate,test_accuracy,test_precision_macro,test_recall_macro,test_f1_macro,test_false_alarm_rate,test_false_alarms,test_benign_support,ckpt
+botiot,mobilenet,35,4,134020,0.533,0.00618,39.23,0.9922,0.003617,0.9881,0.9651,0.8935,0.9237,0.0,0,572,/kaggle/working/teacher_results/botiot/mobilenet/teacher.pt
+botiot,cnn1d,35,4,174340,0.676,0.00234,24.1,0.9893,0.003617,0.9932,0.9768,0.9372,0.9555,0.0,0,572,/kaggle/working/teacher_results/botiot/cnn1d/teacher.pt
+botiot,mrmlp,35,4,229252,0.88,0.00124,19.99,0.9937,0.005425,0.9875,0.9732,0.8787,0.9178,0.0,0,572,/kaggle/working/teacher_results/botiot/mrmlp/teacher.pt
+cic,mobilenet,65,8,135048,0.537,0.00854,60.24,0.9499,0.018663,0.9578,0.9264,0.9594,0.9414,0.020449,550,26896,/kaggle/working/teacher_results/cic/mobilenet/teacher.pt
+cic,cnn1d,65,8,174856,0.678,0.00429,36.54,0.9225,0.007069,0.9416,0.9033,0.9165,0.908,0.008849,238,26896,/kaggle/working/teacher_results/cic/cnn1d/teacher.pt
+cic,mrmlp,65,8,242312,0.931,0.00138,26.47,0.9178,0.012379,0.9475,0.8915,0.9342,0.9092,0.015467,416,26896,/kaggle/working/teacher_results/cic/mrmlp/teacher.pt
+iot23,mobilenet,42,6,134534,0.535,0.00674,46.84,0.9833,0.012921,0.9863,0.9804,0.9825,0.9813,0.014753,156,10574,/kaggle/working/teacher_results/iot23/mobilenet/teacher.pt
+iot23,cnn1d,42,6,174598,0.677,0.00269,28.22,0.945,0.013321,0.9338,0.9165,0.9513,0.9256,0.014753,156,10574,/kaggle/working/teacher_results/iot23/cnn1d/teacher.pt
+iot23,mrmlp,42,6,232582,0.893,0.00132,24.12,0.9434,0.013922,0.9318,0.9135,0.9493,0.9228,0.016266,172,10574,/kaggle/working/teacher_results/iot23/mrmlp/teacher.pt
+nbaiot,mobilenet,41,3,133763,0.532,0.00674,55.97,0.9997,0.000137,0.9998,0.9997,0.9995,0.9996,6.4e-05,2,31465,/kaggle/working/teacher_results/nbaiot/mobilenet/teacher.pt
+nbaiot,cnn1d,41,3,174211,0.676,0.00302,36.83,0.9996,0.000205,0.9993,0.9988,0.9992,0.999,0.0,0,31465,/kaggle/working/teacher_results/nbaiot/cnn1d/teacher.pt
+nbaiot,mrmlp,41,3,231683,0.89,0.00125,32.61,0.9994,0.000513,0.9979,0.9957,0.9979,0.9968,0.001271,40,31465,/kaggle/working/teacher_results/nbaiot/mrmlp/teacher.pt

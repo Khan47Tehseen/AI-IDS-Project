@@ -1,0 +1,225 @@
+{
+  "dataset": "botiot",
+  "student": "light_mlp",
+  "teacher": "cnn1d",
+  "temperature": 2.0,
+  "soft_label_expansion": false,
+  "n_features": 35,
+  "n_classes": 4,
+  "n_train": 100000,
+  "n_train_expanded": 100000,
+  "test_accuracy": 0.9972,
+  "test_precision_macro": 0.9853,
+  "test_recall_macro": 0.9454,
+  "test_f1_macro": 0.9634,
+  "test_balanced_accuracy": 0.9454,
+  "val_balanced_accuracy": 0.9949,
+  "val_f1_macro": 0.995,
+  "test_false_alarm_rate": 0.0,
+  "roc_auc_macro": 0.9897,
+  "average_precision_macro": 0.9497,
+  "train_seconds": 67.07,
+  "inference_ms_per_sample": 0.00218,
+  "n_trees_or_params": 13124,
+  "model_size_mb": 0.053,
+  "model_path": "C:\\Users\\hudab\\OneDrive\\Desktop\\AI-IDS-Project-1\\student_results\\botiot\\light_mlp\\student.pt",
+  "class_names": [
+    "DoS_DDoS",
+    "Normal",
+    "Reconnaissance",
+    "Theft"
+  ],
+  "classification_report": {
+    "DoS_DDoS": {
+      "precision": 0.9991840065279478,
+      "recall": 0.9989123045547247,
+      "f1-score": 0.9990481370682621,
+      "support": 7355.0
+    },
+    "Normal": {
+      "precision": 0.9744463373083475,
+      "recall": 1.0,
+      "f1-score": 0.9870578084555651,
+      "support": 572.0
+    },
+    "Reconnaissance": {
+      "precision": 0.99609375,
+      "recall": 0.9732824427480916,
+      "f1-score": 0.9845559845559846,
+      "support": 262.0
+    },
+    "Theft": {
+      "precision": 0.9714285714285714,
+      "recall": 0.8095238095238095,
+      "f1-score": 0.8831168831168831,
+      "support": 42.0
+    },
+    "accuracy": 0.9972056858218928,
+    "macro avg": {
+      "precision": 0.9852881663162167,
+      "recall": 0.9454296392066566,
+      "f1-score": 0.9634447032991738,
+      "support": 8231.0
+    },
+    "weighted avg": {
+      "precision": 0.9972249101510668,
+      "recall": 0.9972056858218928,
+      "f1-score": 0.9971620327564363,
+      "support": 8231.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      7347,
+      7,
+      0,
+      1
+    ],
+    [
+      0,
+      572,
+      0,
+      0
+    ],
+    [
+      6,
+      1,
+      255,
+      0
+    ],
+    [
+      0,
+      7,
+      1,
+      34
+    ]
+  ],
+  "per_class_roc_auc": [
+    {
+      "class_name": "DoS_DDoS",
+      "roc_auc": 1.0
+    },
+    {
+      "class_name": "Normal",
+      "roc_auc": 0.9998
+    },
+    {
+      "class_name": "Reconnaissance",
+      "roc_auc": 0.9963
+    },
+    {
+      "class_name": "Theft",
+      "roc_auc": 0.9626
+    }
+  ],
+  "per_class_average_precision": [
+    {
+      "class_name": "DoS_DDoS",
+      "average_precision": 1.0
+    },
+    {
+      "class_name": "Normal",
+      "average_precision": 0.9958
+    },
+    {
+      "class_name": "Reconnaissance",
+      "average_precision": 0.9793
+    },
+    {
+      "class_name": "Theft",
+      "average_precision": 0.8237
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "dport_web",
+      "importance_mean": 0.21950641693862114,
+      "importance_std": 0.008439010189929624,
+      "baseline_macro_f1": 0.965851982508593
+    },
+    {
+      "feature": "bytes_per_pkt",
+      "importance_mean": 0.18956037943294654,
+      "importance_std": 0.01363143665919547,
+      "baseline_macro_f1": 0.965851982508593
+    },
+    {
+      "feature": "state_CON",
+      "importance_mean": 0.15904687525401015,
+      "importance_std": 0.009429094017662669,
+      "baseline_macro_f1": 0.965851982508593
+    },
+    {
+      "feature": "dbytes",
+      "importance_mean": 0.15529386050891789,
+      "importance_std": 0.0006997805972918626,
+      "baseline_macro_f1": 0.965851982508593
+    },
+    {
+      "feature": "sbyte_ratio",
+      "importance_mean": 0.13575811861993528,
+      "importance_std": 0.015429330992784436,
+      "baseline_macro_f1": 0.965851982508593
+    },
+    {
+      "feature": "bytes",
+      "importance_mean": 0.12869288767987722,
+      "importance_std": 0.005917598877515266,
+      "baseline_macro_f1": 0.965851982508593
+    },
+    {
+      "feature": "rate",
+      "importance_mean": 0.12539739445069267,
+      "importance_std": 0.007702647196163126,
+      "baseline_macro_f1": 0.965851982508593
+    },
+    {
+      "feature": "pkts",
+      "importance_mean": 0.09434997097222282,
+      "importance_std": 0.012166856921822343,
+      "baseline_macro_f1": 0.965851982508593
+    },
+    {
+      "feature": "dpkts",
+      "importance_mean": 0.09219817204012888,
+      "importance_std": 0.013800529725428633,
+      "baseline_macro_f1": 0.965851982508593
+    },
+    {
+      "feature": "dport_registered",
+      "importance_mean": 0.07906089626779673,
+      "importance_std": 0.005923261575720582,
+      "baseline_macro_f1": 0.965851982508593
+    },
+    {
+      "feature": "dur",
+      "importance_mean": 0.07618807092468653,
+      "importance_std": 0.004648671983450097,
+      "baseline_macro_f1": 0.965851982508593
+    },
+    {
+      "feature": "srate",
+      "importance_mean": 0.07477041162547977,
+      "importance_std": 0.009084194944899362,
+      "baseline_macro_f1": 0.965851982508593
+    },
+    {
+      "feature": "state_RST",
+      "importance_mean": 0.0634140344440071,
+      "importance_std": 0.002599741742089348,
+      "baseline_macro_f1": 0.965851982508593
+    },
+    {
+      "feature": "dport_wellknown",
+      "importance_mean": 0.06326465022372356,
+      "importance_std": 0.004895788458066542,
+      "baseline_macro_f1": 0.965851982508593
+    },
+    {
+      "feature": "spkt_ratio",
+      "importance_mean": 0.06260770156717484,
+      "importance_std": 0.008314074387898994,
+      "baseline_macro_f1": 0.965851982508593
+    }
+  ]
+}

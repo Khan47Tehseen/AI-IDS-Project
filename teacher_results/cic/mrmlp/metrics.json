@@ -1,0 +1,20 @@
+{
+  "dataset": "cic",
+  "model": "mrmlp",
+  "n_features": 65,
+  "n_classes": 8,
+  "params": 242312,
+  "model_size_mb": 0.931,
+  "inference_ms_per_sample": 0.00138,
+  "train_seconds": 26.47,
+  "val_f1_macro_best": 0.9178,
+  "val_false_alarm_rate": 0.012379,
+  "test_accuracy": 0.9475,
+  "test_precision_macro": 0.8915,
+  "test_recall_macro": 0.9342,
+  "test_f1_macro": 0.9092,
+  "test_false_alarm_rate": 0.015467,
+  "test_false_alarms": 416,
+  "test_benign_support": 26896,
+  "ckpt": "/kaggle/working/teacher_results/cic/mrmlp/teacher.pt"
+}

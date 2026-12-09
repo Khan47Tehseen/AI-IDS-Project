@@ -1,0 +1,16 @@
+{
+  "dataset": "iot23",
+  "teacher": "mobilenet",
+  "ckpt": "C:\\Users\\hudab\\OneDrive\\Desktop\\AI-IDS-Project-1\\teacher_results\\iot23\\mobilenet\\teacher.pt",
+  "teacher_test_f1_macro": 0.9813,
+  "class_names": [
+    "Attack",
+    "Benign",
+    "C&C",
+    "DDoS",
+    "Okiru",
+    "PortScan"
+  ],
+  "n_train_expanded": 534319,
+  "temperature": 2.0
+}

@@ -1,0 +1,341 @@
+{
+  "dataset": "cic",
+  "student": "lightgbm",
+  "teacher": "mobilenet",
+  "temperature": 2.0,
+  "soft_label_expansion": true,
+  "n_features": 65,
+  "n_classes": 8,
+  "n_train": 100000,
+  "n_train_expanded": 660486,
+  "test_accuracy": 0.9664,
+  "test_precision_macro": 0.9407,
+  "test_recall_macro": 0.968,
+  "test_f1_macro": 0.9532,
+  "test_balanced_accuracy": 0.968,
+  "val_balanced_accuracy": 0.9713,
+  "val_f1_macro": 0.9594,
+  "test_false_alarm_rate": 0.01305,
+  "roc_auc_macro": 0.9984,
+  "average_precision_macro": 0.9908,
+  "train_seconds": 165.03,
+  "inference_ms_per_sample": 0.09091,
+  "n_trees_or_params": 1144,
+  "model_size_mb": 7.792,
+  "model_path": "C:\\Users\\hudab\\OneDrive\\Desktop\\AI-IDS-Project-1\\student_results\\cic\\lightgbm\\model.txt",
+  "class_names": [
+    "benign",
+    "bruteforce",
+    "ddos",
+    "dos",
+    "malware",
+    "mitm",
+    "recon",
+    "web"
+  ],
+  "classification_report": {
+    "benign": {
+      "precision": 0.9766731667831782,
+      "recall": 0.9869497323022011,
+      "f1-score": 0.9817845584835876,
+      "support": 26896.0
+    },
+    "bruteforce": {
+      "precision": 0.8534704370179949,
+      "recall": 0.9609261939218524,
+      "f1-score": 0.9040163376446563,
+      "support": 691.0
+    },
+    "ddos": {
+      "precision": 0.9879174585935379,
+      "recall": 0.9528610711012178,
+      "f1-score": 0.9700726521362394,
+      "support": 7637.0
+    },
+    "dos": {
+      "precision": 0.9636519397870518,
+      "recall": 0.9620036652412951,
+      "f1-score": 0.962827097089753,
+      "support": 8185.0
+    },
+    "malware": {
+      "precision": 0.9113247863247863,
+      "recall": 0.9921488804885141,
+      "f1-score": 0.9500208826395656,
+      "support": 3439.0
+    },
+    "mitm": {
+      "precision": 0.8734599589322382,
+      "recall": 0.9714530402512133,
+      "f1-score": 0.9198540343289634,
+      "support": 3503.0
+    },
+    "recon": {
+      "precision": 0.9858356940509915,
+      "recall": 0.9237255055039425,
+      "f1-score": 0.9537705050179356,
+      "support": 12809.0
+    },
+    "web": {
+      "precision": 0.9735494880546075,
+      "recall": 0.9939024390243902,
+      "f1-score": 0.9836206896551725,
+      "support": 1148.0
+    },
+    "accuracy": 0.966411643963426,
+    "macro avg": {
+      "precision": 0.9407353661930482,
+      "recall": 0.9679963159793283,
+      "f1-score": 0.9532458446244841,
+      "support": 64308.0
+    },
+    "weighted avg": {
+      "precision": 0.9676797088684467,
+      "recall": 0.966411643963426,
+      "f1-score": 0.9665259509933728,
+      "support": 64308.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      26545,
+      71,
+      2,
+      2,
+      32,
+      105,
+      117,
+      22
+    ],
+    [
+      5,
+      664,
+      0,
+      0,
+      19,
+      1,
+      1,
+      1
+    ],
+    [
+      49,
+      0,
+      7277,
+      267,
+      0,
+      25,
+      17,
+      2
+    ],
+    [
+      101,
+      1,
+      48,
+      7874,
+      8,
+      140,
+      13,
+      0
+    ],
+    [
+      6,
+      4,
+      8,
+      2,
+      3412,
+      3,
+      3,
+      1
+    ],
+    [
+      23,
+      21,
+      9,
+      1,
+      27,
+      3403,
+      19,
+      0
+    ],
+    [
+      445,
+      15,
+      22,
+      25,
+      246,
+      219,
+      11832,
+      5
+    ],
+    [
+      5,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1141
+    ]
+  ],
+  "per_class_roc_auc": [
+    {
+      "class_name": "benign",
+      "roc_auc": 0.9985
+    },
+    {
+      "class_name": "bruteforce",
+      "roc_auc": 0.9998
+    },
+    {
+      "class_name": "ddos",
+      "roc_auc": 0.9961
+    },
+    {
+      "class_name": "dos",
+      "roc_auc": 0.9984
+    },
+    {
+      "class_name": "malware",
+      "roc_auc": 0.9996
+    },
+    {
+      "class_name": "mitm",
+      "roc_auc": 0.9987
+    },
+    {
+      "class_name": "recon",
+      "roc_auc": 0.9964
+    },
+    {
+      "class_name": "web",
+      "roc_auc": 1.0
+    }
+  ],
+  "per_class_average_precision": [
+    {
+      "class_name": "benign",
+      "average_precision": 0.9977
+    },
+    {
+      "class_name": "bruteforce",
+      "average_precision": 0.988
+    },
+    {
+      "class_name": "ddos",
+      "average_precision": 0.9871
+    },
+    {
+      "class_name": "dos",
+      "average_precision": 0.9908
+    },
+    {
+      "class_name": "malware",
+      "average_precision": 0.9966
+    },
+    {
+      "class_name": "mitm",
+      "average_precision": 0.9782
+    },
+    {
+      "class_name": "recon",
+      "average_precision": 0.9885
+    },
+    {
+      "class_name": "web",
+      "average_precision": 0.9993
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "network_packet-size_min",
+      "importance_mean": 0.09592417621294569,
+      "importance_std": 0.0019593111680294615,
+      "baseline_macro_f1": 0.9730193368671998
+    },
+    {
+      "feature": "network_ips_all_count",
+      "importance_mean": 0.04191737904205154,
+      "importance_std": 0.0021014874948368585,
+      "baseline_macro_f1": 0.9730193368671998
+    },
+    {
+      "feature": "network_window-size_min",
+      "importance_mean": 0.041311866798586595,
+      "importance_std": 0.0010300937894252966,
+      "baseline_macro_f1": 0.9730193368671998
+    },
+    {
+      "feature": "network_time-delta_avg",
+      "importance_mean": 0.03640920367766901,
+      "importance_std": 0.002803167641315251,
+      "baseline_macro_f1": 0.9730193368671998
+    },
+    {
+      "feature": "network_time-delta_std_deviation",
+      "importance_mean": 0.032866172460408606,
+      "importance_std": 0.0023391737627123186,
+      "baseline_macro_f1": 0.9730193368671998
+    },
+    {
+      "feature": "network_packets_all_count",
+      "importance_mean": 0.022023110495058968,
+      "importance_std": 0.0010765270379992828,
+      "baseline_macro_f1": 0.9730193368671998
+    },
+    {
+      "feature": "network_ttl_avg",
+      "importance_mean": 0.0195731080486606,
+      "importance_std": 0.0006638141478756516,
+      "baseline_macro_f1": 0.9730193368671998
+    },
+    {
+      "feature": "network_window-size_std_deviation",
+      "importance_mean": 0.018568248748822902,
+      "importance_std": 0.00354373301937124,
+      "baseline_macro_f1": 0.9730193368671998
+    },
+    {
+      "feature": "network_ip-flags_avg",
+      "importance_mean": 0.015887141366748958,
+      "importance_std": 0.0015051087238361154,
+      "baseline_macro_f1": 0.9730193368671998
+    },
+    {
+      "feature": "network_time-delta_min",
+      "importance_mean": 0.010571670476362835,
+      "importance_std": 0.0008341440418840375,
+      "baseline_macro_f1": 0.9730193368671998
+    },
+    {
+      "feature": "log_data-types_count",
+      "importance_mean": 0.010360741084941413,
+      "importance_std": 0.0004776642719817896,
+      "baseline_macro_f1": 0.9730193368671998
+    },
+    {
+      "feature": "network_interval-packets",
+      "importance_mean": 0.009354194536570529,
+      "importance_std": 0.001027253491114859,
+      "baseline_macro_f1": 0.9730193368671998
+    },
+    {
+      "feature": "network_ip-length_min",
+      "importance_mean": 0.009056700157045553,
+      "importance_std": 0.0021938304992701546,
+      "baseline_macro_f1": 0.9730193368671998
+    },
+    {
+      "feature": "network_ports_dst_count",
+      "importance_mean": 0.008057285953884255,
+      "importance_std": 0.0025322349599883848,
+      "baseline_macro_f1": 0.9730193368671998
+    },
+    {
+      "feature": "network_packets_src_count",
+      "importance_mean": 0.006367036543650524,
+      "importance_std": 0.0009581021393469995,
+      "baseline_macro_f1": 0.9730193368671998
+    }
+  ]
+}

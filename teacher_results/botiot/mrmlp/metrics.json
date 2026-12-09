@@ -1,0 +1,20 @@
+{
+  "dataset": "botiot",
+  "model": "mrmlp",
+  "n_features": 35,
+  "n_classes": 4,
+  "params": 229252,
+  "model_size_mb": 0.88,
+  "inference_ms_per_sample": 0.00124,
+  "train_seconds": 19.99,
+  "val_f1_macro_best": 0.9937,
+  "val_false_alarm_rate": 0.005425,
+  "test_accuracy": 0.9875,
+  "test_precision_macro": 0.9732,
+  "test_recall_macro": 0.8787,
+  "test_f1_macro": 0.9178,
+  "test_false_alarm_rate": 0.0,
+  "test_false_alarms": 0,
+  "test_benign_support": 572,
+  "ckpt": "/kaggle/working/teacher_results/botiot/mrmlp/teacher.pt"
+}

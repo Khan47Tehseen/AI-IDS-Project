@@ -1,0 +1,14 @@
+{
+  "dataset": "botiot",
+  "teacher": "cnn1d",
+  "ckpt": "C:\\Users\\hudab\\OneDrive\\Desktop\\AI-IDS-Project-1\\teacher_results\\botiot\\cnn1d\\teacher.pt",
+  "teacher_test_f1_macro": 0.9555,
+  "class_names": [
+    "DoS_DDoS",
+    "Normal",
+    "Reconnaissance",
+    "Theft"
+  ],
+  "n_train_expanded": 195344,
+  "temperature": 2.0
+}

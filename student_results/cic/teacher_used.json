@@ -1,0 +1,18 @@
+{
+  "dataset": "cic",
+  "teacher": "mobilenet",
+  "ckpt": "C:\\Users\\hudab\\OneDrive\\Desktop\\AI-IDS-Project-1\\teacher_results\\cic\\mobilenet\\teacher.pt",
+  "teacher_test_f1_macro": 0.9414,
+  "class_names": [
+    "benign",
+    "bruteforce",
+    "ddos",
+    "dos",
+    "malware",
+    "mitm",
+    "recon",
+    "web"
+  ],
+  "n_train_expanded": 660486,
+  "temperature": 2.0
+}

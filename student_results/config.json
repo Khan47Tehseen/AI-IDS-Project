@@ -1,0 +1,27 @@
+{
+  "temperature": 2.0,
+  "min_prob": 0.001,
+  "students": [
+    "lightgbm",
+    "random_forest",
+    "xgboost",
+    "light_mlp"
+  ],
+  "datasets": [
+    "botiot",
+    "cic",
+    "iot23",
+    "nbaiot"
+  ],
+  "teachers": {
+    "botiot": "cnn1d",
+    "cic": "mobilenet",
+    "iot23": "mobilenet",
+    "nbaiot": "mobilenet"
+  },
+  "lgb_trees": 400,
+  "xgb_trees": 400,
+  "rf_trees": 150,
+  "mlp_epochs": 25,
+  "seed": 42
+}
