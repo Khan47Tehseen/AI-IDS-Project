@@ -1,7 +1,8 @@
 """
-Train four students from the best teacher of each dataset.
+Train the 16 student models: LightGBM, Random Forest, XGBoost, and Light MLP
+on each of Bot-IoT, CIC-IIoT-2025, IoT-23, and N-BaIoT.
 
-Students: LightGBM, Random Forest, XGBoost, Light MLP.
+Each dataset is distilled from its best teacher.
 Tree students use soft-label expansion (each row is copied once per class and
 weighted by the teacher's temperature-scaled probability). The Light MLP is
 trained with temperature-scaled KL divergence on the teacher logits.

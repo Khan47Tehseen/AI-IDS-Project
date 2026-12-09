@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Teacher and student metrics</title>
+  <style>
+    :root {
+      --ink: #1c2430;
+      --muted: #5c6770;
+      --line: #d5dbe3;
+      --head: #1f4e79;
+      --best: #e7f4ea;
+      --band: #f7f9fb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0 auto;
+      max-width: 1280px;
+      padding: 32px 28px 64px;
+      color: var(--ink);
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      line-height: 1.45;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    .lead { max-width: 920px; margin: 0 0 28px; color: var(--muted); }
+    section { margin: 0 0 34px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    caption {
+      caption-side: top;
+      margin: 0 0 8px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink);
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 6px 8px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--head);
+      color: white;
+      font-weight: 600;
+      text-align: left;
+    }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tbody tr:nth-child(even) { background: var(--band); }
+    tr.best td { background: var(--best); font-weight: 650; }
+    tr.first td { border-top: 2px solid #8ea0b5; }
+    .note { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .table-tools { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
+    button {
+      border: 1px solid var(--head);
+      background: white;
+      color: var(--head);
+      border-radius: 4px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font: inherit;
+    }
+    .status { color: var(--muted); font-size: 13px; }
+    @media print {
+      body { max-width: none; padding: 0; }
+      .table-tools { display: none; }
+      section { break-inside: avoid; }
+      tr.best td { font-weight: 700; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Teacher and student metrics</h1>
+  <p class="lead">
+    Each dataset uses the teacher with the highest test macro-F1.
+    LightGBM, Random Forest, and XGBoost learn from that teacher by soft-label expansion at temperature 2.
+    The Light MLP learns by temperature-scaled KL divergence on the teacher logits.
+    Highlighted rows are the selected teacher, or the student with the highest test macro-F1.
+    The false-alarm rate is the percentage of benign test flows predicted as an attack.
+    Open this file in a browser and use Copy table, or open it in Word and copy a table into the report.
+  </p>
+  
+<section>
+  <div class="table-tools">
+    <button type="button" onclick="copyTable('overview')">Copy table</button>
+    <span id="overview-status" class="status"></span>
+  </div>
+  <table id="overview">
+    <caption>Table 1. Selected teacher and best student on each dataset.</caption>
+    <thead><tr><th>Dataset</th><th>Classes</th><th>Features</th><th>Teacher</th><th>Teacher macro-F1</th><th>Teacher FAR (%)</th><th>Best student</th><th>Student macro-F1</th><th>Change</th><th>Balanced accuracy</th><th>Val. balanced accuracy</th><th>Student FAR (%)</th><th>ROC-AUC</th></tr></thead>
+    <tbody>
+      <tr><td>Bot-IoT</td><td class="num">4</td><td class="num">35</td><td>1D CNN</td><td class="num">0.9555</td><td class="num">0</td><td>Light MLP</td><td class="num">0.9634</td><td class="num">+0.0079</td><td class="num">0.9454</td><td class="num">0.9949</td><td class="num">0</td><td class="num">0.9897</td></tr>
+      <tr><td>CIC-IIoT-2025</td><td class="num">8</td><td class="num">65</td><td>MobileNet1D</td><td class="num">0.9414</td><td class="num">2.045</td><td>Random Forest</td><td class="num">0.9596</td><td class="num">+0.0182</td><td class="num">0.9689</td><td class="num">0.9726</td><td class="num">0.755</td><td class="num">0.9983</td></tr>
+      <tr><td>IoT-23</td><td class="num">6</td><td class="num">42</td><td>MobileNet1D</td><td class="num">0.9813</td><td class="num">1.475</td><td>LightGBM</td><td class="num">0.9826</td><td class="num">+0.0013</td><td class="num">0.9842</td><td class="num">0.9854</td><td class="num">1.504</td><td class="num">0.9995</td></tr>
+      <tr><td>N-BaIoT</td><td class="num">3</td><td class="num">41</td><td>MobileNet1D</td><td class="num">0.9996</td><td class="num">0.0064</td><td>Random Forest</td><td class="num">0.9996</td><td class="num">+0.0000</td><td class="num">0.9994</td><td class="num">0.9995</td><td class="num">0</td><td class="num">1.0000</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Change is the best student's test macro-F1 minus the selected teacher's test macro-F1. The best student is chosen by test macro-F1.</p>
+</section>
+
+
+<section>
+  <div class="table-tools">
+    <button type="button" onclick="copyTable('teachers')">Copy table</button>
+    <span id="teachers-status" class="status"></span>
+  </div>
+  <table id="teachers">
+    <caption>Table 2. All teacher models.</caption>
+    <thead><tr><th>Dataset</th><th>Model</th><th>Accuracy</th><th>Macro precision</th><th>Macro recall</th><th>Macro-F1</th><th>Val. macro-F1</th><th>Val. FAR (%)</th><th>Test FAR (%)</th><th>False alarms</th><th>Parameters</th><th>Size (MB)</th><th>Inference (ms)</th></tr></thead>
+    <tbody>
+      <tr class="first"><td>Bot-IoT</td><td>MobileNet1D</td><td class="num">0.9881</td><td class="num">0.9651</td><td class="num">0.8935</td><td class="num">0.9237</td><td class="num">0.9922</td><td class="num">0.362</td><td class="num">0</td><td class="num">0 / 572</td><td class="num">134,020</td><td class="num">0.533</td><td class="num">0.00618</td></tr>
+      <tr class="best"><td></td><td>1D CNN</td><td class="num">0.9932</td><td class="num">0.9768</td><td class="num">0.9372</td><td class="num">0.9555</td><td class="num">0.9893</td><td class="num">0.362</td><td class="num">0</td><td class="num">0 / 572</td><td class="num">174,340</td><td class="num">0.676</td><td class="num">0.00234</td></tr>
+      <tr><td></td><td>MR-MLP</td><td class="num">0.9875</td><td class="num">0.9732</td><td class="num">0.8787</td><td class="num">0.9178</td><td class="num">0.9937</td><td class="num">0.542</td><td class="num">0</td><td class="num">0 / 572</td><td class="num">229,252</td><td class="num">0.880</td><td class="num">0.00124</td></tr>
+      <tr class="best first"><td>CIC-IIoT-2025</td><td>MobileNet1D</td><td class="num">0.9578</td><td class="num">0.9264</td><td class="num">0.9594</td><td class="num">0.9414</td><td class="num">0.9499</td><td class="num">1.866</td><td class="num">2.045</td><td class="num">550 / 26,896</td><td class="num">135,048</td><td class="num">0.537</td><td class="num">0.00854</td></tr>
+      <tr><td></td><td>1D CNN</td><td class="num">0.9416</td><td class="num">0.9033</td><td class="num">0.9165</td><td class="num">0.9080</td><td class="num">0.9225</td><td class="num">0.707</td><td class="num">0.885</td><td class="num">238 / 26,896</td><td class="num">174,856</td><td class="num">0.678</td><td class="num">0.00429</td></tr>
+      <tr><td></td><td>MR-MLP</td><td class="num">0.9475</td><td class="num">0.8915</td><td class="num">0.9342</td><td class="num">0.9092</td><td class="num">0.9178</td><td class="num">1.238</td><td class="num">1.547</td><td class="num">416 / 26,896</td><td class="num">242,312</td><td class="num">0.931</td><td class="num">0.00138</td></tr>
+      <tr class="best first"><td>IoT-23</td><td>MobileNet1D</td><td class="num">0.9863</td><td class="num">0.9804</td><td class="num">0.9825</td><td class="num">0.9813</td><td class="num">0.9833</td><td class="num">1.292</td><td class="num">1.475</td><td class="num">156 / 10,574</td><td class="num">134,534</td><td class="num">0.535</td><td class="num">0.00674</td></tr>
+      <tr><td></td><td>1D CNN</td><td class="num">0.9338</td><td class="num">0.9165</td><td class="num">0.9513</td><td class="num">0.9256</td><td class="num">0.9450</td><td class="num">1.332</td><td class="num">1.475</td><td class="num">156 / 10,574</td><td class="num">174,598</td><td class="num">0.677</td><td class="num">0.00269</td></tr>
+      <tr><td></td><td>MR-MLP</td><td class="num">0.9318</td><td class="num">0.9135</td><td class="num">0.9493</td><td class="num">0.9228</td><td class="num">0.9434</td><td class="num">1.392</td><td class="num">1.627</td><td class="num">172 / 10,574</td><td class="num">232,582</td><td class="num">0.893</td><td class="num">0.00132</td></tr>
+      <tr class="best first"><td>N-BaIoT</td><td>MobileNet1D</td><td class="num">0.9998</td><td class="num">0.9997</td><td class="num">0.9995</td><td class="num">0.9996</td><td class="num">0.9997</td><td class="num">0.014</td><td class="num">0.0064</td><td class="num">2 / 31,465</td><td class="num">133,763</td><td class="num">0.532</td><td class="num">0.00674</td></tr>
+      <tr><td></td><td>1D CNN</td><td class="num">0.9993</td><td class="num">0.9988</td><td class="num">0.9992</td><td class="num">0.9990</td><td class="num">0.9996</td><td class="num">0.021</td><td class="num">0</td><td class="num">0 / 31,465</td><td class="num">174,211</td><td class="num">0.676</td><td class="num">0.00302</td></tr>
+      <tr><td></td><td>MR-MLP</td><td class="num">0.9979</td><td class="num">0.9957</td><td class="num">0.9979</td><td class="num">0.9968</td><td class="num">0.9994</td><td class="num">0.051</td><td class="num">0.127</td><td class="num">40 / 31,465</td><td class="num">231,683</td><td class="num">0.890</td><td class="num">0.00125</td></tr>
+    </tbody>
+  </table>
+  <p class="note">The highlighted row is the teacher used to train the students. Selection uses test macro-F1, then test accuracy, then fewer parameters. False alarms are benign test flows predicted as an attack, shown as alarms / benign flows.</p>
+</section>
+
+
+<section>
+  <div class="table-tools">
+    <button type="button" onclick="copyTable('students')">Copy table</button>
+    <span id="students-status" class="status"></span>
+  </div>
+  <table id="students">
+    <caption>Table 3. All student models on the held-out test set.</caption>
+    <thead><tr><th>Dataset</th><th>Student</th><th>Teacher</th><th>Accuracy</th><th>Macro precision</th><th>Macro recall</th><th>Macro-F1</th><th>Balanced accuracy</th><th>Val. balanced accuracy</th><th>Val. macro-F1</th><th>FAR (%)</th><th>ROC-AUC</th><th>Average precision</th></tr></thead>
+    <tbody>
+      <tr class="first"><td>Bot-IoT</td><td>LightGBM</td><td>1D CNN</td><td class="num">0.9903</td><td class="num">0.9288</td><td class="num">0.8942</td><td class="num">0.9061</td><td class="num">0.8942</td><td class="num">0.9941</td><td class="num">0.9927</td><td class="num">0</td><td class="num">0.9988</td><td class="num">0.9651</td></tr>
+      <tr><td></td><td>Random Forest</td><td>1D CNN</td><td class="num">0.9965</td><td class="num">0.9784</td><td class="num">0.9393</td><td class="num">0.9564</td><td class="num">0.9393</td><td class="num">0.9964</td><td class="num">0.9977</td><td class="num">0</td><td class="num">0.9995</td><td class="num">0.9735</td></tr>
+      <tr><td></td><td>XGBoost</td><td>1D CNN</td><td class="num">0.9910</td><td class="num">0.9777</td><td class="num">0.9004</td><td class="num">0.9349</td><td class="num">0.9004</td><td class="num">0.9941</td><td class="num">0.9907</td><td class="num">0</td><td class="num">0.9991</td><td class="num">0.9768</td></tr>
+      <tr class="best"><td></td><td>Light MLP</td><td>1D CNN</td><td class="num">0.9972</td><td class="num">0.9853</td><td class="num">0.9454</td><td class="num">0.9634</td><td class="num">0.9454</td><td class="num">0.9949</td><td class="num">0.9950</td><td class="num">0</td><td class="num">0.9897</td><td class="num">0.9497</td></tr>
+      <tr class="first"><td>CIC-IIoT-2025</td><td>LightGBM</td><td>MobileNet1D</td><td class="num">0.9664</td><td class="num">0.9407</td><td class="num">0.9680</td><td class="num">0.9532</td><td class="num">0.9680</td><td class="num">0.9713</td><td class="num">0.9594</td><td class="num">1.305</td><td class="num">0.9984</td><td class="num">0.9908</td></tr>
+      <tr class="best"><td></td><td>Random Forest</td><td>MobileNet1D</td><td class="num">0.9686</td><td class="num">0.9519</td><td class="num">0.9689</td><td class="num">0.9596</td><td class="num">0.9689</td><td class="num">0.9726</td><td class="num">0.9676</td><td class="num">0.755</td><td class="num">0.9983</td><td class="num">0.9908</td></tr>
+      <tr><td></td><td>XGBoost</td><td>MobileNet1D</td><td class="num">0.9677</td><td class="num">0.9443</td><td class="num">0.9701</td><td class="num">0.9561</td><td class="num">0.9701</td><td class="num">0.9728</td><td class="num">0.9638</td><td class="num">1.234</td><td class="num">0.9986</td><td class="num">0.9917</td></tr>
+      <tr><td></td><td>Light MLP</td><td>MobileNet1D</td><td class="num">0.9526</td><td class="num">0.9217</td><td class="num">0.9273</td><td class="num">0.9234</td><td class="num">0.9273</td><td class="num">0.9307</td><td class="num">0.9293</td><td class="num">1.071</td><td class="num">0.9966</td><td class="num">0.9652</td></tr>
+      <tr class="best first"><td>IoT-23</td><td>LightGBM</td><td>MobileNet1D</td><td class="num">0.9889</td><td class="num">0.9814</td><td class="num">0.9842</td><td class="num">0.9826</td><td class="num">0.9842</td><td class="num">0.9854</td><td class="num">0.9827</td><td class="num">1.504</td><td class="num">0.9995</td><td class="num">0.9967</td></tr>
+      <tr><td></td><td>Random Forest</td><td>MobileNet1D</td><td class="num">0.9852</td><td class="num">0.9781</td><td class="num">0.9813</td><td class="num">0.9795</td><td class="num">0.9813</td><td class="num">0.9850</td><td class="num">0.9819</td><td class="num">1.513</td><td class="num">0.9994</td><td class="num">0.9965</td></tr>
+      <tr><td></td><td>XGBoost</td><td>MobileNet1D</td><td class="num">0.9886</td><td class="num">0.9808</td><td class="num">0.9839</td><td class="num">0.9822</td><td class="num">0.9839</td><td class="num">0.9856</td><td class="num">0.9828</td><td class="num">1.504</td><td class="num">0.9994</td><td class="num">0.9968</td></tr>
+      <tr><td></td><td>Light MLP</td><td>MobileNet1D</td><td class="num">0.9303</td><td class="num">0.9105</td><td class="num">0.9470</td><td class="num">0.9209</td><td class="num">0.9470</td><td class="num">0.9622</td><td class="num">0.9406</td><td class="num">1.608</td><td class="num">0.9972</td><td class="num">0.9829</td></tr>
+      <tr class="first"><td>N-BaIoT</td><td>LightGBM</td><td>MobileNet1D</td><td class="num">0.9922</td><td class="num">0.9831</td><td class="num">0.9950</td><td class="num">0.9888</td><td class="num">0.9950</td><td class="num">0.9987</td><td class="num">0.9991</td><td class="num">0</td><td class="num">0.9999</td><td class="num">0.9993</td></tr>
+      <tr class="best"><td></td><td>Random Forest</td><td>MobileNet1D</td><td class="num">0.9998</td><td class="num">0.9997</td><td class="num">0.9994</td><td class="num">0.9996</td><td class="num">0.9994</td><td class="num">0.9995</td><td class="num">0.9996</td><td class="num">0</td><td class="num">1.0000</td><td class="num">0.9999</td></tr>
+      <tr><td></td><td>XGBoost</td><td>MobileNet1D</td><td class="num">0.9897</td><td class="num">0.9780</td><td class="num">0.9934</td><td class="num">0.9854</td><td class="num">0.9934</td><td class="num">0.9956</td><td class="num">0.9921</td><td class="num">0</td><td class="num">1.0000</td><td class="num">0.9999</td></tr>
+      <tr><td></td><td>Light MLP</td><td>MobileNet1D</td><td class="num">0.9995</td><td class="num">0.9995</td><td class="num">0.9989</td><td class="num">0.9992</td><td class="num">0.9989</td><td class="num">0.9992</td><td class="num">0.9993</td><td class="num">0</td><td class="num">1.0000</td><td class="num">0.9999</td></tr>
+    </tbody>
+  </table>
+  <p class="note">The highlighted row has the highest test macro-F1 among the four students. ROC-AUC and average precision are macro-averaged. Validation scores use the frozen validation split.</p>
+</section>
+
+
+<section>
+  <div class="table-tools">
+    <button type="button" onclick="copyTable('cost')">Copy table</button>
+    <span id="cost-status" class="status"></span>
+  </div>
+  <table id="cost">
+    <caption>Table 4. Student training cost and model size.</caption>
+    <thead><tr><th>Dataset</th><th>Student</th><th>Expanded train rows</th><th>Train time (s)</th><th>Inference (ms)</th><th>Size (MB)</th><th>Capacity</th></tr></thead>
+    <tbody>
+      <tr class="first"><td>Bot-IoT</td><td>LightGBM</td><td class="num">195,344</td><td class="num">8.8</td><td class="num">0.01208</td><td class="num">3.117</td><td class="num">472 trees</td></tr>
+      <tr><td></td><td>Random Forest</td><td class="num">195,344</td><td class="num">14.3</td><td class="num">0.01022</td><td class="num">5.406</td><td class="num">150 trees</td></tr>
+      <tr><td></td><td>XGBoost</td><td class="num">195,344</td><td class="num">19.5</td><td class="num">0.00918</td><td class="num">3.329</td><td class="num">219 rounds</td></tr>
+      <tr class="best"><td></td><td>Light MLP</td><td class="num">100,000</td><td class="num">67.1</td><td class="num">0.00218</td><td class="num">0.053</td><td class="num">13,124 parameters</td></tr>
+      <tr class="first"><td>CIC-IIoT-2025</td><td>LightGBM</td><td class="num">660,486</td><td class="num">165.0</td><td class="num">0.09091</td><td class="num">7.792</td><td class="num">1,144 trees</td></tr>
+      <tr class="best"><td></td><td>Random Forest</td><td class="num">660,486</td><td class="num">82.9</td><td class="num">0.00570</td><td class="num">74.203</td><td class="num">150 trees</td></tr>
+      <tr><td></td><td>XGBoost</td><td class="num">660,486</td><td class="num">231.1</td><td class="num">0.01740</td><td class="num">17.195</td><td class="num">397 rounds</td></tr>
+      <tr><td></td><td>Light MLP</td><td class="num">100,000</td><td class="num">66.5</td><td class="num">0.00051</td><td class="num">0.068</td><td class="num">17,224 parameters</td></tr>
+      <tr class="best first"><td>IoT-23</td><td>LightGBM</td><td class="num">534,319</td><td class="num">47.4</td><td class="num">0.04271</td><td class="num">8.775</td><td class="num">1,308 trees</td></tr>
+      <tr><td></td><td>Random Forest</td><td class="num">534,319</td><td class="num">22.4</td><td class="num">0.00458</td><td class="num">30.726</td><td class="num">150 trees</td></tr>
+      <tr><td></td><td>XGBoost</td><td class="num">534,319</td><td class="num">111.0</td><td class="num">0.01220</td><td class="num">10.251</td><td class="num">399 rounds</td></tr>
+      <tr><td></td><td>Light MLP</td><td class="num">100,000</td><td class="num">64.9</td><td class="num">0.00040</td><td class="num">0.057</td><td class="num">14,150 parameters</td></tr>
+      <tr class="first"><td>N-BaIoT</td><td>LightGBM</td><td class="num">269,959</td><td class="num">19.9</td><td class="num">0.01356</td><td class="num">2.787</td><td class="num">450 trees</td></tr>
+      <tr class="best"><td></td><td>Random Forest</td><td class="num">269,959</td><td class="num">27.5</td><td class="num">0.00310</td><td class="num">9.059</td><td class="num">150 trees</td></tr>
+      <tr><td></td><td>XGBoost</td><td class="num">269,959</td><td class="num">29.7</td><td class="num">0.00359</td><td class="num">2.991</td><td class="num">182 rounds</td></tr>
+      <tr><td></td><td>Light MLP</td><td class="num">100,000</td><td class="num">104.5</td><td class="num">0.00092</td><td class="num">0.055</td><td class="num">13,827 parameters</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Tree students are trained on soft-label expansion, so the expanded row count is larger than 100,000. The Light MLP keeps the original 100,000 rows. LightGBM's tree count includes one tree per class at each boosting round. XGBoost shows the boosting rounds kept after early stopping.</p>
+</section>
+
+
+<section>
+  <div class="table-tools">
+    <button type="button" onclick="copyTable('per-class')">Copy table</button>
+    <span id="per-class-status" class="status"></span>
+  </div>
+  <table id="per-class">
+    <caption>Table 5. Per-class test scores of the best student on each dataset.</caption>
+    <thead><tr><th>Dataset</th><th>Student</th><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr></thead>
+    <tbody>
+      <tr class="first"><td>Bot-IoT</td><td>Light MLP</td><td>DoS_DDoS</td><td class="num">0.9992</td><td class="num">0.9989</td><td class="num">0.9990</td><td class="num">7,355</td></tr>
+      <tr><td></td><td></td><td>Normal</td><td class="num">0.9744</td><td class="num">1.0000</td><td class="num">0.9871</td><td class="num">572</td></tr>
+      <tr><td></td><td></td><td>Reconnaissance</td><td class="num">0.9961</td><td class="num">0.9733</td><td class="num">0.9846</td><td class="num">262</td></tr>
+      <tr><td></td><td></td><td>Theft</td><td class="num">0.9714</td><td class="num">0.8095</td><td class="num">0.8831</td><td class="num">42</td></tr>
+      <tr class="first"><td>CIC-IIoT-2025</td><td>Random Forest</td><td>benign</td><td class="num">0.9732</td><td class="num">0.9925</td><td class="num">0.9827</td><td class="num">26,896</td></tr>
+      <tr><td></td><td></td><td>bruteforce</td><td class="num">0.8867</td><td class="num">0.9624</td><td class="num">0.9230</td><td class="num">691</td></tr>
+      <tr><td></td><td></td><td>ddos</td><td class="num">0.9934</td><td class="num">0.9476</td><td class="num">0.9700</td><td class="num">7,637</td></tr>
+      <tr><td></td><td></td><td>dos</td><td class="num">0.9600</td><td class="num">0.9653</td><td class="num">0.9627</td><td class="num">8,185</td></tr>
+      <tr><td></td><td></td><td>malware</td><td class="num">0.9263</td><td class="num">0.9942</td><td class="num">0.9590</td><td class="num">3,439</td></tr>
+      <tr><td></td><td></td><td>mitm</td><td class="num">0.8856</td><td class="num">0.9726</td><td class="num">0.9271</td><td class="num">3,503</td></tr>
+      <tr><td></td><td></td><td>recon</td><td class="num">0.9907</td><td class="num">0.9231</td><td class="num">0.9557</td><td class="num">12,809</td></tr>
+      <tr><td></td><td></td><td>web</td><td class="num">0.9991</td><td class="num">0.9939</td><td class="num">0.9965</td><td class="num">1,148</td></tr>
+      <tr class="first"><td>IoT-23</td><td>LightGBM</td><td>Attack</td><td class="num">0.9498</td><td class="num">0.9933</td><td class="num">0.9711</td><td class="num">1,353</td></tr>
+      <tr><td></td><td></td><td>Benign</td><td class="num">0.9940</td><td class="num">0.9850</td><td class="num">0.9895</td><td class="num">10,574</td></tr>
+      <tr><td></td><td></td><td>C&amp;C</td><td class="num">0.9625</td><td class="num">0.9690</td><td class="num">0.9657</td><td class="num">2,968</td></tr>
+      <tr><td></td><td></td><td>DDoS</td><td class="num">0.9982</td><td class="num">0.9998</td><td class="num">0.9990</td><td class="num">9,642</td></tr>
+      <tr><td></td><td></td><td>Okiru</td><td class="num">0.9971</td><td class="num">0.9647</td><td class="num">0.9807</td><td class="num">2,155</td></tr>
+      <tr><td></td><td></td><td>PortScan</td><td class="num">0.9864</td><td class="num">0.9931</td><td class="num">0.9897</td><td class="num">10,245</td></tr>
+      <tr class="first"><td>N-BaIoT</td><td>Random Forest</td><td>benign</td><td class="num">0.9992</td><td class="num">1.0000</td><td class="num">0.9996</td><td class="num">31,465</td></tr>
+      <tr><td></td><td></td><td>gafgyt</td><td class="num">1.0000</td><td class="num">0.9983</td><td class="num">0.9991</td><td class="num">15,224</td></tr>
+      <tr><td></td><td></td><td>mirai</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">58,317</td></tr>
+    </tbody>
+  </table>
+  <p class="note">These are the students highlighted in Table 3. Support is the number of test flows in that class.</p>
+</section>
+
+  <script>
+    function copyTable(id) {
+      const table = document.getElementById(id);
+      const status = document.getElementById(id + "-status");
+      const range = document.createRange();
+      range.selectNode(table);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      selection.removeAllRanges();
+      status.textContent = ok ? "Copied. Paste it into the report." : "Select the table and copy it manually.";
+    }
+  </script>
+</body>
+</html>
