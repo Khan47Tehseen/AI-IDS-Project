@@ -1,7 +1,8 @@
 """Graphs for the distilled students.
 
-Reads student_results/<dataset>/<student>/ and writes PNGs to
-student_results/figures/.
+Reads single_teacher_student/student_results/<dataset>/<student>/ and writes
+PNGs to single_teacher_student/student_results/figures/. The dashed teacher
+line comes from single_teacher/teacher_results/.
 
   summary_macro_f1.png
   summary_balanced_accuracy.png
@@ -19,10 +20,11 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import auc, precision_recall_curve, roc_curve
 
-ROOT = Path(__file__).resolve().parent
-RESULT_ROOT = ROOT / "student_results"
+HERE = Path(__file__).resolve().parent
+PROJECT = HERE.parent
+RESULT_ROOT = HERE / "student_results"
 OUT = RESULT_ROOT / "figures"
-TEACHER_BEST = ROOT / "teacher_results" / "best_teacher_per_dataset.csv"
+TEACHER_BEST = PROJECT / "single_teacher" / "teacher_results" / "best_teacher_per_dataset.csv"
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
@@ -87,7 +89,7 @@ def save(fig, name):
     print("saved", path)
 
 
-def summary_bars(records, column, ylabel, title, filename, teacher_column=None, annotate=True):
+def summary_bars(records, column, ylabel, title, filename, teacher_column=None, annotate=True, ylim=(0.85, 1.08)):
     fig, ax = plt.subplots(figsize=(13.33, 7.5))
     fig.suptitle(title, fontsize=18, fontweight="bold", y=0.98)
     datasets = [d for d in DATASETS if any(r["dataset"] == d for r in records)]
@@ -118,7 +120,7 @@ def summary_bars(records, column, ylabel, title, filename, teacher_column=None, 
     ax.set_xticks(x)
     ax.set_xticklabels([DATASET_LABEL[d] for d in datasets])
     ax.set_ylabel(ylabel)
-    ax.set_ylim(0.85, 1.08)
+    ax.set_ylim(*ylim)
     clean(ax)
     fig.tight_layout(rect=[0, 0.14, 1, 0.94])
     ax.legend(frameon=False, ncol=5, loc="upper center", bbox_to_anchor=(0.5, -0.14))

@@ -8,8 +8,11 @@ from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "report_metrics_tables.html"
+HERE = Path(__file__).resolve().parent
+PROJECT = HERE.parent
+OUT = HERE / "report_metrics_tables.html"
+TEACHER_ROOT = PROJECT / "single_teacher" / "teacher_results"
+STUDENT_ROOT = HERE / "student_results"
 
 DATASETS = ["botiot", "cic", "iot23", "nbaiot"]
 TEACHERS = ["mobilenet", "cnn1d", "mrmlp"]
@@ -103,9 +106,9 @@ def row(cells: list[str], best: bool = False, first: bool = False) -> str:
 
 
 def build() -> str:
-    teachers = pd.read_csv(ROOT / "teacher_results" / "teacher_comparison_summary.csv")
-    chosen = pd.read_csv(ROOT / "teacher_results" / "best_teacher_per_dataset.csv")
-    students = pd.read_csv(ROOT / "student_results" / "student_comparison_summary.csv")
+    teachers = pd.read_csv(TEACHER_ROOT / "teacher_comparison_summary.csv")
+    chosen = pd.read_csv(TEACHER_ROOT / "best_teacher_per_dataset.csv")
+    students = pd.read_csv(STUDENT_ROOT / "student_comparison_summary.csv")
     chosen_of = {row.dataset: row.model for row in chosen.itertuples(index=False)}
 
     best_student = {}
@@ -191,7 +194,7 @@ def build() -> str:
     per_class = []
     for dataset in DATASETS:
         winner = best_student[dataset]
-        payload = json.loads((ROOT / "student_results" / dataset / winner.student / "metrics.json").read_text(encoding="utf-8"))
+        payload = json.loads((STUDENT_ROOT / dataset / winner.student / "metrics.json").read_text(encoding="utf-8"))
         report = payload["classification_report"]
         names = payload["class_names"]
         for index, name in enumerate(names):

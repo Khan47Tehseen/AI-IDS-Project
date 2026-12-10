@@ -7,17 +7,24 @@ Tree students use soft-label expansion (each row is copied once per class and
 weighted by the teacher's temperature-scaled probability). The Light MLP is
 trained with temperature-scaled KL divergence on the teacher logits.
 
-Outputs land in student_results/<dataset>/<student>/.
+Outputs land in single_teacher_student/student_results/<dataset>/<student>/.
 Figures are built afterwards by make_student_figures.py.
+The single-teacher checkpoints are read from single_teacher/teacher_results/.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import sys
 import time
 import warnings
 from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PROJECT = HERE.parent
+sys.path.insert(0, str(PROJECT))
+sys.path.insert(0, str(PROJECT / "single_teacher"))
 
 warnings.filterwarnings("ignore", message="Trying to unpickle")
 
@@ -44,9 +51,8 @@ from torch.utils.data import DataLoader, TensorDataset
 from data_loader import load_dataset
 from kaggle_teacher_train import build_model, false_alarm_rate
 
-ROOT = Path(__file__).resolve().parent
-TEACHER_ROOT = ROOT / "teacher_results"
-OUT = ROOT / "student_results"
+TEACHER_ROOT = PROJECT / "single_teacher" / "teacher_results"
+OUT = HERE / "student_results"
 BEST_CSV = TEACHER_ROOT / "best_teacher_per_dataset.csv"
 
 SEED = 42
