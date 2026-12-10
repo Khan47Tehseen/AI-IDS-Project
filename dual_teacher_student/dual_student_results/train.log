@@ -1,0 +1,181 @@
+
+======================================================================
+Loading botiot  dual teacher=mobilenet_cnn1d  mix=0.9/0.1
+Soft-label expansion: 100000 -> 391530 (3.92x)
+
+--- botiot / lightgbm  teacher=MobileNet1D + 1D CNN ---
+    explainability on a stratified sample
+SAVED botiot/lightgbm  f1=0.8743  bal_acc=0.8781  val_bal=0.9944  roc=0.9964  ap=0.9598
+
+--- botiot / random_forest  teacher=MobileNet1D + 1D CNN ---
+    explainability on a stratified sample
+SAVED botiot/random_forest  f1=0.8355  bal_acc=0.8787  val_bal=0.9964  roc=0.9993  ap=0.9626
+
+--- botiot / xgboost  teacher=MobileNet1D + 1D CNN ---
+    explainability on a stratified sample
+SAVED botiot/xgboost  f1=0.8131  bal_acc=0.8772  val_bal=0.9944  roc=0.9942  ap=0.9524
+
+--- botiot / light_mlp  teacher=MobileNet1D + 1D CNN ---
+    [light_mlp] epoch 01/25  kd=1.3213  val_f1=0.7056  val_bal=0.7447
+    [light_mlp] epoch 02/25  kd=0.1313  val_f1=0.9319  val_bal=0.9341
+    [light_mlp] epoch 03/25  kd=0.0955  val_f1=0.9532  val_bal=0.9350
+    [light_mlp] epoch 04/25  kd=0.0783  val_f1=0.9535  val_bal=0.9355
+    [light_mlp] epoch 05/25  kd=0.0678  val_f1=0.9630  val_bal=0.9543
+    [light_mlp] epoch 06/25  kd=0.0604  val_f1=0.9623  val_bal=0.9639
+    [light_mlp] epoch 07/25  kd=0.0569  val_f1=0.9717  val_bal=0.9757
+    [light_mlp] epoch 08/25  kd=0.0524  val_f1=0.9741  val_bal=0.9689
+    [light_mlp] epoch 09/25  kd=0.0490  val_f1=0.9768  val_bal=0.9861
+    [light_mlp] epoch 10/25  kd=0.0475  val_f1=0.9747  val_bal=0.9851
+    [light_mlp] epoch 11/25  kd=0.0443  val_f1=0.9790  val_bal=0.9870
+    [light_mlp] epoch 12/25  kd=0.0431  val_f1=0.9809  val_bal=0.9723
+    [light_mlp] epoch 13/25  kd=0.0408  val_f1=0.9850  val_bal=0.9794
+    [light_mlp] epoch 14/25  kd=0.0389  val_f1=0.9922  val_bal=0.9903
+    [light_mlp] epoch 15/25  kd=0.0376  val_f1=0.9838  val_bal=0.9900
+    [light_mlp] epoch 16/25  kd=0.0370  val_f1=0.9958  val_bal=0.9950
+    [light_mlp] epoch 17/25  kd=0.0336  val_f1=0.9960  val_bal=0.9950
+    [light_mlp] epoch 18/25  kd=0.0320  val_f1=0.9913  val_bal=0.9878
+    [light_mlp] epoch 19/25  kd=0.0311  val_f1=0.9960  val_bal=0.9950
+    [light_mlp] epoch 20/25  kd=0.0285  val_f1=0.9960  val_bal=0.9950
+    [light_mlp] epoch 21/25  kd=0.0275  val_f1=0.9960  val_bal=0.9950
+    [light_mlp] epoch 22/25  kd=0.0271  val_f1=0.9955  val_bal=0.9950
+    [light_mlp] epoch 23/25  kd=0.0250  val_f1=0.9960  val_bal=0.9950
+    [light_mlp] early stop at epoch 23
+    explainability on a stratified sample
+SAVED botiot/light_mlp  f1=0.9312  bal_acc=0.8893  val_bal=0.9950  roc=0.9842  ap=0.9522
+
+======================================================================
+Loading cic  dual teacher=mobilenet_mrmlp  mix=0.7/0.3
+Soft-label expansion: 100000 -> 548527 (5.49x)
+
+--- cic / lightgbm  teacher=MobileNet1D + MR-MLP ---
+    explainability on a stratified sample
+SAVED cic/lightgbm  f1=0.9496  bal_acc=0.9700  val_bal=0.9734  roc=0.9984  ap=0.9906
+
+--- cic / random_forest  teacher=MobileNet1D + MR-MLP ---
+    explainability on a stratified sample
+SAVED cic/random_forest  f1=0.9591  bal_acc=0.9690  val_bal=0.9729  roc=0.9983  ap=0.9901
+
+--- cic / xgboost  teacher=MobileNet1D + MR-MLP ---
+    explainability on a stratified sample
+SAVED cic/xgboost  f1=0.9537  bal_acc=0.9720  val_bal=0.9742  roc=0.9986  ap=0.9913
+
+--- cic / light_mlp  teacher=MobileNet1D + MR-MLP ---
+    [light_mlp] epoch 01/25  kd=3.2382  val_f1=0.6012  val_bal=0.5828
+    [light_mlp] epoch 02/25  kd=1.4610  val_f1=0.7146  val_bal=0.6992
+    [light_mlp] epoch 03/25  kd=1.0909  val_f1=0.7981  val_bal=0.7636
+    [light_mlp] epoch 04/25  kd=0.8582  val_f1=0.8542  val_bal=0.8216
+    [light_mlp] epoch 05/25  kd=0.7303  val_f1=0.8787  val_bal=0.8548
+    [light_mlp] epoch 06/25  kd=0.6138  val_f1=0.8869  val_bal=0.8658
+    [light_mlp] epoch 07/25  kd=0.5076  val_f1=0.8980  val_bal=0.8846
+    [light_mlp] epoch 08/25  kd=0.4253  val_f1=0.9120  val_bal=0.9058
+    [light_mlp] epoch 09/25  kd=0.3688  val_f1=0.9166  val_bal=0.9107
+    [light_mlp] epoch 10/25  kd=0.3300  val_f1=0.9177  val_bal=0.9147
+    [light_mlp] epoch 11/25  kd=0.3045  val_f1=0.9187  val_bal=0.9154
+    [light_mlp] epoch 12/25  kd=0.2901  val_f1=0.9200  val_bal=0.9173
+    [light_mlp] epoch 13/25  kd=0.2764  val_f1=0.9235  val_bal=0.9208
+    [light_mlp] epoch 14/25  kd=0.2637  val_f1=0.9243  val_bal=0.9244
+    [light_mlp] epoch 15/25  kd=0.2541  val_f1=0.9248  val_bal=0.9249
+    [light_mlp] epoch 16/25  kd=0.2460  val_f1=0.9258  val_bal=0.9243
+    [light_mlp] epoch 17/25  kd=0.2393  val_f1=0.9256  val_bal=0.9247
+    [light_mlp] epoch 18/25  kd=0.2318  val_f1=0.9280  val_bal=0.9272
+    [light_mlp] epoch 19/25  kd=0.2273  val_f1=0.9305  val_bal=0.9305
+    [light_mlp] epoch 20/25  kd=0.2203  val_f1=0.9278  val_bal=0.9282
+    [light_mlp] epoch 21/25  kd=0.2154  val_f1=0.9292  val_bal=0.9316
+    [light_mlp] epoch 22/25  kd=0.2103  val_f1=0.9297  val_bal=0.9313
+    [light_mlp] epoch 23/25  kd=0.2096  val_f1=0.9302  val_bal=0.9326
+    [light_mlp] epoch 24/25  kd=0.2029  val_f1=0.9320  val_bal=0.9360
+    [light_mlp] epoch 25/25  kd=0.2000  val_f1=0.9347  val_bal=0.9328
+    explainability on a stratified sample
+SAVED cic/light_mlp  f1=0.9294  bal_acc=0.9303  val_bal=0.9328  roc=0.9965  ap=0.9651
+
+======================================================================
+Loading iot23  dual teacher=mobilenet_cnn1d  mix=0.7/0.3
+Soft-label expansion: 100000 -> 447578 (4.48x)
+
+--- iot23 / lightgbm  teacher=MobileNet1D + 1D CNN ---
+    explainability on a stratified sample
+SAVED iot23/lightgbm  f1=0.9821  bal_acc=0.9841  val_bal=0.9856  roc=0.9993  ap=0.9964
+
+--- iot23 / random_forest  teacher=MobileNet1D + 1D CNN ---
+    explainability on a stratified sample
+SAVED iot23/random_forest  f1=0.9764  bal_acc=0.9791  val_bal=0.9834  roc=0.9994  ap=0.9963
+
+--- iot23 / xgboost  teacher=MobileNet1D + 1D CNN ---
+    explainability on a stratified sample
+SAVED iot23/xgboost  f1=0.9817  bal_acc=0.9839  val_bal=0.9855  roc=0.9993  ap=0.9963
+
+--- iot23 / light_mlp  teacher=MobileNet1D + 1D CNN ---
+    [light_mlp] epoch 01/25  kd=3.1866  val_f1=0.7983  val_bal=0.7845
+    [light_mlp] epoch 02/25  kd=0.8566  val_f1=0.8947  val_bal=0.9031
+    [light_mlp] epoch 03/25  kd=0.5227  val_f1=0.9173  val_bal=0.9408
+    [light_mlp] epoch 04/25  kd=0.4154  val_f1=0.9205  val_bal=0.9436
+    [light_mlp] epoch 05/25  kd=0.3672  val_f1=0.9231  val_bal=0.9464
+    [light_mlp] epoch 06/25  kd=0.3397  val_f1=0.9276  val_bal=0.9511
+    [light_mlp] epoch 07/25  kd=0.3127  val_f1=0.9289  val_bal=0.9538
+    [light_mlp] epoch 08/25  kd=0.2937  val_f1=0.9290  val_bal=0.9538
+    [light_mlp] epoch 09/25  kd=0.2743  val_f1=0.9309  val_bal=0.9562
+    [light_mlp] epoch 10/25  kd=0.2603  val_f1=0.9346  val_bal=0.9586
+    [light_mlp] epoch 11/25  kd=0.2466  val_f1=0.9352  val_bal=0.9593
+    [light_mlp] epoch 12/25  kd=0.2364  val_f1=0.9369  val_bal=0.9607
+    [light_mlp] epoch 13/25  kd=0.2234  val_f1=0.9371  val_bal=0.9607
+    [light_mlp] epoch 14/25  kd=0.2158  val_f1=0.9375  val_bal=0.9610
+    [light_mlp] epoch 15/25  kd=0.2078  val_f1=0.9378  val_bal=0.9610
+    [light_mlp] epoch 16/25  kd=0.2008  val_f1=0.9377  val_bal=0.9612
+    [light_mlp] epoch 17/25  kd=0.1967  val_f1=0.9381  val_bal=0.9613
+    [light_mlp] epoch 18/25  kd=0.1909  val_f1=0.9383  val_bal=0.9617
+    [light_mlp] epoch 19/25  kd=0.1873  val_f1=0.9405  val_bal=0.9625
+    [light_mlp] epoch 20/25  kd=0.1825  val_f1=0.9392  val_bal=0.9618
+    [light_mlp] epoch 21/25  kd=0.1796  val_f1=0.9405  val_bal=0.9625
+    [light_mlp] epoch 22/25  kd=0.1759  val_f1=0.9409  val_bal=0.9628
+    [light_mlp] epoch 23/25  kd=0.1729  val_f1=0.9407  val_bal=0.9625
+    [light_mlp] epoch 24/25  kd=0.1714  val_f1=0.9409  val_bal=0.9627
+    [light_mlp] epoch 25/25  kd=0.1693  val_f1=0.9411  val_bal=0.9628
+    explainability on a stratified sample
+SAVED iot23/light_mlp  f1=0.9215  bal_acc=0.9481  val_bal=0.9628  roc=0.9973  ap=0.9853
+
+======================================================================
+Loading nbaiot  dual teacher=mobilenet_cnn1d  mix=1.0/0.0
+Soft-label expansion: 100000 -> 250173 (2.50x)
+
+--- nbaiot / lightgbm  teacher=MobileNet1D + 1D CNN ---
+    explainability on a stratified sample
+SAVED nbaiot/lightgbm  f1=0.9885  bal_acc=0.9947  val_bal=0.9967  roc=0.9997  ap=0.9985
+
+--- nbaiot / random_forest  teacher=MobileNet1D + 1D CNN ---
+    explainability on a stratified sample
+SAVED nbaiot/random_forest  f1=0.9996  bal_acc=0.9994  val_bal=0.9995  roc=1.0  ap=0.9999
+
+--- nbaiot / xgboost  teacher=MobileNet1D + 1D CNN ---
+    explainability on a stratified sample
+SAVED nbaiot/xgboost  f1=0.9843  bal_acc=0.9930  val_bal=0.9945  roc=1.0  ap=0.9999
+
+--- nbaiot / light_mlp  teacher=MobileNet1D + 1D CNN ---
+    [light_mlp] epoch 01/25  kd=1.5573  val_f1=0.9439  val_bal=0.9231
+    [light_mlp] epoch 02/25  kd=0.3643  val_f1=0.9664  val_bal=0.9554
+    [light_mlp] epoch 03/25  kd=0.2448  val_f1=0.9718  val_bal=0.9621
+    [light_mlp] epoch 04/25  kd=0.1779  val_f1=0.9816  val_bal=0.9747
+    [light_mlp] epoch 05/25  kd=0.1312  val_f1=0.9901  val_bal=0.9874
+    [light_mlp] epoch 06/25  kd=0.1012  val_f1=0.9928  val_bal=0.9916
+    [light_mlp] epoch 07/25  kd=0.0818  val_f1=0.9959  val_bal=0.9963
+    [light_mlp] epoch 08/25  kd=0.0682  val_f1=0.9966  val_bal=0.9971
+    [light_mlp] epoch 09/25  kd=0.0603  val_f1=0.9969  val_bal=0.9974
+    [light_mlp] epoch 10/25  kd=0.0540  val_f1=0.9969  val_bal=0.9974
+    [light_mlp] epoch 11/25  kd=0.0501  val_f1=0.9968  val_bal=0.9970
+    [light_mlp] epoch 12/25  kd=0.0468  val_f1=0.9966  val_bal=0.9970
+    [light_mlp] epoch 13/25  kd=0.0439  val_f1=0.9972  val_bal=0.9975
+    [light_mlp] epoch 14/25  kd=0.0410  val_f1=0.9975  val_bal=0.9978
+    [light_mlp] epoch 15/25  kd=0.0382  val_f1=0.9972  val_bal=0.9975
+    [light_mlp] epoch 16/25  kd=0.0355  val_f1=0.9976  val_bal=0.9979
+    [light_mlp] epoch 17/25  kd=0.0342  val_f1=0.9976  val_bal=0.9978
+    [light_mlp] epoch 18/25  kd=0.0334  val_f1=0.9981  val_bal=0.9982
+    [light_mlp] epoch 19/25  kd=0.0314  val_f1=0.9978  val_bal=0.9981
+    [light_mlp] epoch 20/25  kd=0.0298  val_f1=0.9982  val_bal=0.9984
+    [light_mlp] epoch 21/25  kd=0.0293  val_f1=0.9989  val_bal=0.9988
+    [light_mlp] epoch 22/25  kd=0.0280  val_f1=0.9989  val_bal=0.9988
+    [light_mlp] epoch 23/25  kd=0.0266  val_f1=0.9989  val_bal=0.9988
+    [light_mlp] epoch 24/25  kd=0.0257  val_f1=0.9993  val_bal=0.9992
+    [light_mlp] epoch 25/25  kd=0.0243  val_f1=0.9990  val_bal=0.9989
+    explainability on a stratified sample
+SAVED nbaiot/light_mlp  f1=0.9992  bal_acc=0.9989  val_bal=0.9992  roc=1.0  ap=0.9999
+
+Summary: C:\Users\hudab\OneDrive\Desktop\AI-IDS-Project-1\dual_student_results\student_comparison_summary.csv

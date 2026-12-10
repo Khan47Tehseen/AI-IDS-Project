@@ -1,0 +1,123 @@
+{
+  "dataset": "nbaiot",
+  "pair": "cnn1d_mrmlp",
+  "pair_label": "1D CNN + MR-MLP",
+  "model_a": "cnn1d",
+  "model_b": "mrmlp",
+  "mix_weight_a": 0.8,
+  "mix_weight_b": 0.2,
+  "n_features": 41,
+  "n_classes": 3,
+  "params": 405894,
+  "model_size_mb": 1.565,
+  "inference_ms_per_sample": 0.00314,
+  "train_seconds": 70.82,
+  "teacher_a_test_f1_macro": 0.9993,
+  "teacher_b_test_f1_macro": 0.9994,
+  "val_f1_macro_best": 0.9996,
+  "val_false_alarm_rate": 0.000103,
+  "test_accuracy": 0.9997,
+  "test_precision_macro": 0.9996,
+  "test_recall_macro": 0.9993,
+  "test_f1_macro": 0.9995,
+  "test_false_alarm_rate": 0.0,
+  "test_false_alarms": 0,
+  "test_benign_support": 31465,
+  "ckpt": "/kaggle/working/dual_teacher_results/nbaiot/cnn1d_mrmlp/dual_teacher.pt",
+  "confusion_matrix": [
+    [
+      31465,
+      0,
+      0
+    ],
+    [
+      29,
+      15193,
+      2
+    ],
+    [
+      1,
+      2,
+      58314
+    ]
+  ],
+  "weight_search": [
+    {
+      "mix_weight_a": 0.0,
+      "mix_weight_b": 1.0,
+      "val_accuracy": 0.9997,
+      "val_f1_macro": 0.9995,
+      "val_false_alarm_rate": 0.00024
+    },
+    {
+      "mix_weight_a": 0.1,
+      "mix_weight_b": 0.9,
+      "val_accuracy": 0.9997,
+      "val_f1_macro": 0.9995,
+      "val_false_alarm_rate": 0.000205
+    },
+    {
+      "mix_weight_a": 0.2,
+      "mix_weight_b": 0.8,
+      "val_accuracy": 0.9997,
+      "val_f1_macro": 0.9995,
+      "val_false_alarm_rate": 0.000205
+    },
+    {
+      "mix_weight_a": 0.3,
+      "mix_weight_b": 0.7,
+      "val_accuracy": 0.9997,
+      "val_f1_macro": 0.9995,
+      "val_false_alarm_rate": 0.000205
+    },
+    {
+      "mix_weight_a": 0.4,
+      "mix_weight_b": 0.6,
+      "val_accuracy": 0.9997,
+      "val_f1_macro": 0.9996,
+      "val_false_alarm_rate": 0.000171
+    },
+    {
+      "mix_weight_a": 0.5,
+      "mix_weight_b": 0.5,
+      "val_accuracy": 0.9998,
+      "val_f1_macro": 0.9996,
+      "val_false_alarm_rate": 0.000103
+    },
+    {
+      "mix_weight_a": 0.6,
+      "mix_weight_b": 0.4,
+      "val_accuracy": 0.9998,
+      "val_f1_macro": 0.9996,
+      "val_false_alarm_rate": 0.000103
+    },
+    {
+      "mix_weight_a": 0.7,
+      "mix_weight_b": 0.3,
+      "val_accuracy": 0.9998,
+      "val_f1_macro": 0.9996,
+      "val_false_alarm_rate": 6.8e-05
+    },
+    {
+      "mix_weight_a": 0.8,
+      "mix_weight_b": 0.2,
+      "val_accuracy": 0.9998,
+      "val_f1_macro": 0.9996,
+      "val_false_alarm_rate": 0.000103
+    },
+    {
+      "mix_weight_a": 0.9,
+      "mix_weight_b": 0.1,
+      "val_accuracy": 0.9998,
+      "val_f1_macro": 0.9996,
+      "val_false_alarm_rate": 0.000137
+    },
+    {
+      "mix_weight_a": 1.0,
+      "mix_weight_b": 0.0,
+      "val_accuracy": 0.9998,
+      "val_f1_macro": 0.9996,
+      "val_false_alarm_rate": 0.000137
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "dataset": "nbaiot",
+  "teacher": "MobileNet1D + 1D CNN",
+  "pair": "mobilenet_cnn1d",
+  "model_a": "mobilenet",
+  "model_b": "cnn1d",
+  "mix_weight_a": 1.0,
+  "mix_weight_b": 0.0,
+  "ckpt": "C:\\Users\\hudab\\OneDrive\\Desktop\\AI-IDS-Project-1\\dual_teacher_results\\nbaiot\\mobilenet_cnn1d\\dual_teacher.pt",
+  "teacher_test_f1_macro": 0.9996,
+  "class_names": [
+    "benign",
+    "gafgyt",
+    "mirai"
+  ],
+  "n_train_expanded": 250173,
+  "temperature": 2.0
+}

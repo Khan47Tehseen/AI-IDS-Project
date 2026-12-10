@@ -1,0 +1,20 @@
+{
+  "dataset": "iot23",
+  "model": "cnn1d",
+  "n_features": 42,
+  "n_classes": 6,
+  "params": 174598,
+  "model_size_mb": 0.677,
+  "inference_ms_per_sample": 0.00267,
+  "train_seconds": 29.06,
+  "val_f1_macro_best": 0.9448,
+  "val_false_alarm_rate": 0.013321,
+  "test_accuracy": 0.933,
+  "test_precision_macro": 0.9166,
+  "test_recall_macro": 0.9503,
+  "test_f1_macro": 0.9252,
+  "test_false_alarm_rate": 0.01428,
+  "test_false_alarms": 151,
+  "test_benign_support": 10574,
+  "ckpt": "/kaggle/working/dual_teacher_results/iot23/cnn1d/teacher.pt"
+}

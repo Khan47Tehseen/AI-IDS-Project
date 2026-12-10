@@ -1,0 +1,201 @@
+{
+  "dataset": "nbaiot",
+  "student": "light_mlp",
+  "teacher": "MobileNet1D + 1D CNN",
+  "temperature": 2.0,
+  "soft_label_expansion": false,
+  "n_features": 41,
+  "n_classes": 3,
+  "n_train": 100000,
+  "n_train_expanded": 100000,
+  "test_accuracy": 0.9995,
+  "test_precision_macro": 0.9995,
+  "test_recall_macro": 0.9989,
+  "test_f1_macro": 0.9992,
+  "test_balanced_accuracy": 0.9989,
+  "val_balanced_accuracy": 0.9992,
+  "val_f1_macro": 0.9993,
+  "test_false_alarm_rate": 0.0,
+  "roc_auc_macro": 1.0,
+  "average_precision_macro": 0.9999,
+  "train_seconds": 183.4,
+  "inference_ms_per_sample": 0.00104,
+  "n_trees_or_params": 13827,
+  "model_size_mb": 0.055,
+  "model_path": "C:\\Users\\hudab\\OneDrive\\Desktop\\AI-IDS-Project-1\\dual_student_results\\nbaiot\\light_mlp\\student.pt",
+  "class_names": [
+    "benign",
+    "gafgyt",
+    "mirai"
+  ],
+  "classification_report": {
+    "benign": {
+      "precision": 0.9986035735821511,
+      "recall": 1.0,
+      "f1-score": 0.9993012989487725,
+      "support": 31465.0
+    },
+    "gafgyt": {
+      "precision": 1.0,
+      "recall": 0.9967813977929585,
+      "f1-score": 0.9983881048718708,
+      "support": 15224.0
+    },
+    "mirai": {
+      "precision": 0.9999142690579884,
+      "recall": 1.0,
+      "f1-score": 0.9999571326914668,
+      "support": 58317.0
+    },
+    "accuracy": 0.9995333599984763,
+    "macro avg": {
+      "precision": 0.9995059475467132,
+      "recall": 0.9989271325976529,
+      "f1-score": 0.9992155121707035,
+      "support": 105006.0
+    },
+    "weighted avg": {
+      "precision": 0.9995339492163982,
+      "recall": 0.9995333599984763,
+      "f1-score": 0.9995331313178366,
+      "support": 105006.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      31465,
+      0,
+      0
+    ],
+    [
+      44,
+      15175,
+      5
+    ],
+    [
+      0,
+      0,
+      58317
+    ]
+  ],
+  "per_class_roc_auc": [
+    {
+      "class_name": "benign",
+      "roc_auc": 1.0
+    },
+    {
+      "class_name": "gafgyt",
+      "roc_auc": 0.9999
+    },
+    {
+      "class_name": "mirai",
+      "roc_auc": 1.0
+    }
+  ],
+  "per_class_average_precision": [
+    {
+      "class_name": "benign",
+      "average_precision": 1.0
+    },
+    {
+      "class_name": "gafgyt",
+      "average_precision": 0.9997
+    },
+    {
+      "class_name": "mirai",
+      "average_precision": 1.0
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "MI_dir_L0.1_weight",
+      "importance_mean": 0.2652750571547777,
+      "importance_std": 0.00559611477661366,
+      "baseline_macro_f1": 0.9984984908818829
+    },
+    {
+      "feature": "HH_L0.01_weight",
+      "importance_mean": 0.20168682425208107,
+      "importance_std": 0.006510669886793676,
+      "baseline_macro_f1": 0.9984984908818829
+    },
+    {
+      "feature": "MI_dir_L0.01_weight",
+      "importance_mean": 0.14939951897161355,
+      "importance_std": 0.0018695380850255539,
+      "baseline_macro_f1": 0.9984984908818829
+    },
+    {
+      "feature": "HH_L5_weight",
+      "importance_mean": 0.13268967180607863,
+      "importance_std": 0.00565086236142517,
+      "baseline_macro_f1": 0.9984984908818829
+    },
+    {
+      "feature": "HH_jit_L0.1_variance",
+      "importance_mean": 0.08412250570160722,
+      "importance_std": 0.005926414358052205,
+      "baseline_macro_f1": 0.9984984908818829
+    },
+    {
+      "feature": "HH_jit_L5_mean",
+      "importance_mean": 0.059454076258938504,
+      "importance_std": 0.0012429321593780277,
+      "baseline_macro_f1": 0.9984984908818829
+    },
+    {
+      "feature": "HH_jit_L1_variance",
+      "importance_mean": 0.049350828926856306,
+      "importance_std": 0.0007112073568424511,
+      "baseline_macro_f1": 0.9984984908818829
+    },
+    {
+      "feature": "HH_L5_mean",
+      "importance_mean": 0.043409091556408784,
+      "importance_std": 0.0009675566568177814,
+      "baseline_macro_f1": 0.9984984908818829
+    },
+    {
+      "feature": "HH_L0.1_std",
+      "importance_mean": 0.03372944604189102,
+      "importance_std": 0.0008178483907252848,
+      "baseline_macro_f1": 0.9984984908818829
+    },
+    {
+      "feature": "MI_dir_L5_mean",
+      "importance_mean": 0.025067229916992322,
+      "importance_std": 0.001642432914658937,
+      "baseline_macro_f1": 0.9984984908818829
+    },
+    {
+      "feature": "HH_L5_magnitude",
+      "importance_mean": 0.02438312987963361,
+      "importance_std": 0.0004731266559010634,
+      "baseline_macro_f1": 0.9984984908818829
+    },
+    {
+      "feature": "MI_dir_L5_weight",
+      "importance_mean": 0.01835667011462457,
+      "importance_std": 0.0006296964793477847,
+      "baseline_macro_f1": 0.9984984908818829
+    },
+    {
+      "feature": "HH_jit_L5_variance",
+      "importance_mean": 0.014718517741872864,
+      "importance_std": 0.0010304651904983796,
+      "baseline_macro_f1": 0.9984984908818829
+    },
+    {
+      "feature": "HH_jit_L0.01_variance",
+      "importance_mean": 0.012018382478223177,
+      "importance_std": 0.0014751002497428339,
+      "baseline_macro_f1": 0.9984984908818829
+    },
+    {
+      "feature": "HH_L0.01_std",
+      "importance_mean": 0.010681817105319494,
+      "importance_std": 0.0008518149884858836,
+      "baseline_macro_f1": 0.9984984908818829
+    }
+  ]
+}

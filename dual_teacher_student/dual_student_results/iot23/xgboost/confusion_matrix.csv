@@ -1,0 +1,7 @@
+,Attack,Benign,C&C,DDoS,Okiru,PortScan
+Attack,1342,0,11,0,0,0
+Benign,6,10416,25,9,1,117
+C&C,59,8,2882,1,0,18
+DDoS,0,1,9,9632,0,0
+Okiru,0,4,74,0,2077,0
+PortScan,13,42,13,7,2,10168

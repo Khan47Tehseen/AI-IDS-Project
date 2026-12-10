@@ -1,0 +1,21 @@
+{
+  "dataset": "iot23",
+  "teacher": "MobileNet1D + 1D CNN",
+  "pair": "mobilenet_cnn1d",
+  "model_a": "mobilenet",
+  "model_b": "cnn1d",
+  "mix_weight_a": 0.7,
+  "mix_weight_b": 0.3,
+  "ckpt": "C:\\Users\\hudab\\OneDrive\\Desktop\\AI-IDS-Project-1\\dual_teacher_results\\iot23\\mobilenet_cnn1d\\dual_teacher.pt",
+  "teacher_test_f1_macro": 0.981,
+  "class_names": [
+    "Attack",
+    "Benign",
+    "C&C",
+    "DDoS",
+    "Okiru",
+    "PortScan"
+  ],
+  "n_train_expanded": 447578,
+  "temperature": 2.0
+}

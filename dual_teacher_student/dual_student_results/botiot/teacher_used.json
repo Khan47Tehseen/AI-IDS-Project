@@ -1,0 +1,19 @@
+{
+  "dataset": "botiot",
+  "teacher": "MobileNet1D + 1D CNN",
+  "pair": "mobilenet_cnn1d",
+  "model_a": "mobilenet",
+  "model_b": "cnn1d",
+  "mix_weight_a": 0.9,
+  "mix_weight_b": 0.1,
+  "ckpt": "C:\\Users\\hudab\\OneDrive\\Desktop\\AI-IDS-Project-1\\dual_teacher_results\\botiot\\mobilenet_cnn1d\\dual_teacher.pt",
+  "teacher_test_f1_macro": 0.9202,
+  "class_names": [
+    "DoS_DDoS",
+    "Normal",
+    "Reconnaissance",
+    "Theft"
+  ],
+  "n_train_expanded": 391530,
+  "temperature": 2.0
+}

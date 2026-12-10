@@ -1,0 +1,279 @@
+{
+  "dataset": "iot23",
+  "student": "xgboost",
+  "teacher": "MobileNet1D + 1D CNN",
+  "temperature": 2.0,
+  "soft_label_expansion": true,
+  "n_features": 42,
+  "n_classes": 6,
+  "n_train": 100000,
+  "n_train_expanded": 447578,
+  "test_accuracy": 0.9886,
+  "test_precision_macro": 0.98,
+  "test_recall_macro": 0.9839,
+  "test_f1_macro": 0.9817,
+  "test_balanced_accuracy": 0.9839,
+  "val_balanced_accuracy": 0.9855,
+  "val_f1_macro": 0.9825,
+  "test_false_alarm_rate": 0.014942,
+  "roc_auc_macro": 0.9993,
+  "average_precision_macro": 0.9963,
+  "train_seconds": 218.89,
+  "inference_ms_per_sample": 0.03464,
+  "n_trees_or_params": 399,
+  "model_size_mb": 9.115,
+  "model_path": "C:\\Users\\hudab\\OneDrive\\Desktop\\AI-IDS-Project-1\\dual_student_results\\iot23\\xgboost\\model.json",
+  "class_names": [
+    "Attack",
+    "Benign",
+    "C&C",
+    "DDoS",
+    "Okiru",
+    "PortScan"
+  ],
+  "classification_report": {
+    "Attack": {
+      "precision": 0.9450704225352112,
+      "recall": 0.991869918699187,
+      "f1-score": 0.9679047962495492,
+      "support": 1353.0
+    },
+    "Benign": {
+      "precision": 0.9947473975742527,
+      "recall": 0.9850576886703234,
+      "f1-score": 0.9898788310762652,
+      "support": 10574.0
+    },
+    "C&C": {
+      "precision": 0.9562043795620438,
+      "recall": 0.9710242587601078,
+      "f1-score": 0.9635573386827148,
+      "support": 2968.0
+    },
+    "DDoS": {
+      "precision": 0.9982381593947559,
+      "recall": 0.9989628707736984,
+      "f1-score": 0.9986003835985693,
+      "support": 9642.0
+    },
+    "Okiru": {
+      "precision": 0.9985576923076923,
+      "recall": 0.9638051044083527,
+      "f1-score": 0.9808736717827627,
+      "support": 2155.0
+    },
+    "PortScan": {
+      "precision": 0.9868970202853538,
+      "recall": 0.9924841386041972,
+      "f1-score": 0.9896826941794822,
+      "support": 10245.0
+    },
+    "accuracy": 0.9886292877060942,
+    "macro avg": {
+      "precision": 0.9799525119432183,
+      "recall": 0.9838673299859778,
+      "f1-score": 0.9817496192615572,
+      "support": 36937.0
+    },
+    "weighted avg": {
+      "precision": 0.9887867990040122,
+      "recall": 0.9886292877060942,
+      "f1-score": 0.9886557921204869,
+      "support": 36937.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1342,
+      0,
+      11,
+      0,
+      0,
+      0
+    ],
+    [
+      6,
+      10416,
+      25,
+      9,
+      1,
+      117
+    ],
+    [
+      59,
+      8,
+      2882,
+      1,
+      0,
+      18
+    ],
+    [
+      0,
+      1,
+      9,
+      9632,
+      0,
+      0
+    ],
+    [
+      0,
+      4,
+      74,
+      0,
+      2077,
+      0
+    ],
+    [
+      13,
+      42,
+      13,
+      7,
+      2,
+      10168
+    ]
+  ],
+  "per_class_roc_auc": [
+    {
+      "class_name": "Attack",
+      "roc_auc": 0.9999
+    },
+    {
+      "class_name": "Benign",
+      "roc_auc": 0.999
+    },
+    {
+      "class_name": "C&C",
+      "roc_auc": 0.9987
+    },
+    {
+      "class_name": "DDoS",
+      "roc_auc": 0.9999
+    },
+    {
+      "class_name": "Okiru",
+      "roc_auc": 0.9998
+    },
+    {
+      "class_name": "PortScan",
+      "roc_auc": 0.9987
+    }
+  ],
+  "per_class_average_precision": [
+    {
+      "class_name": "Attack",
+      "average_precision": 0.997
+    },
+    {
+      "class_name": "Benign",
+      "average_precision": 0.9978
+    },
+    {
+      "class_name": "C&C",
+      "average_precision": 0.9889
+    },
+    {
+      "class_name": "DDoS",
+      "average_precision": 0.9999
+    },
+    {
+      "class_name": "Okiru",
+      "average_precision": 0.9975
+    },
+    {
+      "class_name": "PortScan",
+      "average_precision": 0.9969
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "port_telnet",
+      "importance_mean": 0.16519820811095767,
+      "importance_std": 0.002915061046659593,
+      "baseline_macro_f1": 0.9815319670930966
+    },
+    {
+      "feature": "port_registered",
+      "importance_mean": 0.13201282106874232,
+      "importance_std": 0.004305700029822753,
+      "baseline_macro_f1": 0.9815319670930966
+    },
+    {
+      "feature": "hist_S_o",
+      "importance_mean": 0.11059194280883407,
+      "importance_std": 0.005863708360128595,
+      "baseline_macro_f1": 0.9815319670930966
+    },
+    {
+      "feature": "orig_bytes_per_pkt",
+      "importance_mean": 0.0893992436352129,
+      "importance_std": 0.0023325582491651687,
+      "baseline_macro_f1": 0.9815319670930966
+    },
+    {
+      "feature": "port_web",
+      "importance_mean": 0.0671495596195456,
+      "importance_std": 0.003344635757149664,
+      "baseline_macro_f1": 0.9815319670930966
+    },
+    {
+      "feature": "pkts_per_sec",
+      "importance_mean": 0.03937287158697367,
+      "importance_std": 0.002294377975610108,
+      "baseline_macro_f1": 0.9815319670930966
+    },
+    {
+      "feature": "resp_pkts",
+      "importance_mean": 0.037748405386647886,
+      "importance_std": 0.0009438507269296238,
+      "baseline_macro_f1": 0.9815319670930966
+    },
+    {
+      "feature": "port_wellknown",
+      "importance_mean": 0.03548028098213851,
+      "importance_std": 0.002333526390794277,
+      "baseline_macro_f1": 0.9815319670930966
+    },
+    {
+      "feature": "port_ssh",
+      "importance_mean": 0.0304936708613045,
+      "importance_std": 0.0025012254303205,
+      "baseline_macro_f1": 0.9815319670930966
+    },
+    {
+      "feature": "duration",
+      "importance_mean": 0.01924494355083391,
+      "importance_std": 0.0016296180113713698,
+      "baseline_macro_f1": 0.9815319670930966
+    },
+    {
+      "feature": "orig_ip_bytes",
+      "importance_mean": 0.016545440995871963,
+      "importance_std": 0.0004014650432329617,
+      "baseline_macro_f1": 0.9815319670930966
+    },
+    {
+      "feature": "pkt_ratio",
+      "importance_mean": 0.01211099751174105,
+      "importance_std": 0.001645770451548303,
+      "baseline_macro_f1": 0.9815319670930966
+    },
+    {
+      "feature": "service_other",
+      "importance_mean": 0.007373672116230338,
+      "importance_std": 0.0002298966130780346,
+      "baseline_macro_f1": 0.9815319670930966
+    },
+    {
+      "feature": "resp_ip_bytes",
+      "importance_mean": 0.006057371748848572,
+      "importance_std": 0.0004663062075021794,
+      "baseline_macro_f1": 0.9815319670930966
+    },
+    {
+      "feature": "state_SF",
+      "importance_mean": 0.004332144034063308,
+      "importance_std": 0.0002357367595380045,
+      "baseline_macro_f1": 0.9815319670930966
+    }
+  ]
+}

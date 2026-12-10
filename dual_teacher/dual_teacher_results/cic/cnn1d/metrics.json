@@ -1,0 +1,20 @@
+{
+  "dataset": "cic",
+  "model": "cnn1d",
+  "n_features": 65,
+  "n_classes": 8,
+  "params": 174856,
+  "model_size_mb": 0.678,
+  "inference_ms_per_sample": 0.00423,
+  "train_seconds": 36.03,
+  "val_f1_macro_best": 0.9195,
+  "val_false_alarm_rate": 0.023151,
+  "test_accuracy": 0.9429,
+  "test_precision_macro": 0.8911,
+  "test_recall_macro": 0.9309,
+  "test_f1_macro": 0.9082,
+  "test_false_alarm_rate": 0.026584,
+  "test_false_alarms": 715,
+  "test_benign_support": 26896,
+  "ckpt": "/kaggle/working/dual_teacher_results/cic/cnn1d/teacher.pt"
+}

@@ -1,0 +1,20 @@
+{
+  "dataset": "cic",
+  "model": "mobilenet",
+  "n_features": 65,
+  "n_classes": 8,
+  "params": 135048,
+  "model_size_mb": 0.537,
+  "inference_ms_per_sample": 0.00795,
+  "train_seconds": 56.09,
+  "val_f1_macro_best": 0.9507,
+  "val_false_alarm_rate": 0.019485,
+  "test_accuracy": 0.9596,
+  "test_precision_macro": 0.9255,
+  "test_recall_macro": 0.9627,
+  "test_f1_macro": 0.9422,
+  "test_false_alarm_rate": 0.021974,
+  "test_false_alarms": 591,
+  "test_benign_support": 26896,
+  "ckpt": "/kaggle/working/dual_teacher_results/cic/mobilenet/teacher.pt"
+}

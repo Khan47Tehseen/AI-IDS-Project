@@ -1,0 +1,23 @@
+{
+  "dataset": "cic",
+  "teacher": "MobileNet1D + MR-MLP",
+  "pair": "mobilenet_mrmlp",
+  "model_a": "mobilenet",
+  "model_b": "mrmlp",
+  "mix_weight_a": 0.7,
+  "mix_weight_b": 0.3,
+  "ckpt": "C:\\Users\\hudab\\OneDrive\\Desktop\\AI-IDS-Project-1\\dual_teacher_results\\cic\\mobilenet_mrmlp\\dual_teacher.pt",
+  "teacher_test_f1_macro": 0.945,
+  "class_names": [
+    "benign",
+    "bruteforce",
+    "ddos",
+    "dos",
+    "malware",
+    "mitm",
+    "recon",
+    "web"
+  ],
+  "n_train_expanded": 548527,
+  "temperature": 2.0
+}

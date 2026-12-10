@@ -1,0 +1,188 @@
+{
+  "dataset": "cic",
+  "pair": "mobilenet_mrmlp",
+  "pair_label": "MobileNet1D + MR-MLP",
+  "model_a": "mobilenet",
+  "model_b": "mrmlp",
+  "mix_weight_a": 0.7,
+  "mix_weight_b": 0.3,
+  "n_features": 65,
+  "n_classes": 8,
+  "params": 377360,
+  "model_size_mb": 1.468,
+  "inference_ms_per_sample": 0.00833,
+  "train_seconds": 82.86,
+  "teacher_a_test_f1_macro": 0.9422,
+  "teacher_b_test_f1_macro": 0.9016,
+  "val_f1_macro_best": 0.9514,
+  "val_false_alarm_rate": 0.016344,
+  "test_accuracy": 0.9617,
+  "test_precision_macro": 0.929,
+  "test_recall_macro": 0.9651,
+  "test_f1_macro": 0.945,
+  "test_false_alarm_rate": 0.018999,
+  "test_false_alarms": 511,
+  "test_benign_support": 26896,
+  "ckpt": "/kaggle/working/dual_teacher_results/cic/mobilenet_mrmlp/dual_teacher.pt",
+  "confusion_matrix": [
+    [
+      26385,
+      141,
+      14,
+      2,
+      65,
+      133,
+      155,
+      1
+    ],
+    [
+      2,
+      669,
+      0,
+      0,
+      15,
+      4,
+      1,
+      0
+    ],
+    [
+      36,
+      1,
+      7148,
+      350,
+      2,
+      75,
+      22,
+      3
+    ],
+    [
+      75,
+      3,
+      59,
+      7869,
+      6,
+      152,
+      21,
+      0
+    ],
+    [
+      3,
+      3,
+      12,
+      1,
+      3411,
+      4,
+      4,
+      1
+    ],
+    [
+      47,
+      14,
+      19,
+      6,
+      19,
+      3373,
+      25,
+      0
+    ],
+    [
+      463,
+      24,
+      25,
+      21,
+      270,
+      151,
+      11852,
+      3
+    ],
+    [
+      1,
+      5,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1141
+    ]
+  ],
+  "weight_search": [
+    {
+      "mix_weight_a": 0.0,
+      "mix_weight_b": 1.0,
+      "val_accuracy": 0.9528,
+      "val_f1_macro": 0.9094,
+      "val_false_alarm_rate": 0.018176
+    },
+    {
+      "mix_weight_a": 0.1,
+      "mix_weight_b": 0.9,
+      "val_accuracy": 0.9583,
+      "val_f1_macro": 0.9266,
+      "val_false_alarm_rate": 0.017241
+    },
+    {
+      "mix_weight_a": 0.2,
+      "mix_weight_b": 0.8,
+      "val_accuracy": 0.9626,
+      "val_f1_macro": 0.9379,
+      "val_false_alarm_rate": 0.016419
+    },
+    {
+      "mix_weight_a": 0.3,
+      "mix_weight_b": 0.7,
+      "val_accuracy": 0.9659,
+      "val_f1_macro": 0.9452,
+      "val_false_alarm_rate": 0.015745
+    },
+    {
+      "mix_weight_a": 0.4,
+      "mix_weight_b": 0.6,
+      "val_accuracy": 0.9676,
+      "val_f1_macro": 0.9482,
+      "val_false_alarm_rate": 0.015558
+    },
+    {
+      "mix_weight_a": 0.5,
+      "mix_weight_b": 0.5,
+      "val_accuracy": 0.9688,
+      "val_f1_macro": 0.9502,
+      "val_false_alarm_rate": 0.015708
+    },
+    {
+      "mix_weight_a": 0.6,
+      "mix_weight_b": 0.4,
+      "val_accuracy": 0.9692,
+      "val_f1_macro": 0.951,
+      "val_false_alarm_rate": 0.015783
+    },
+    {
+      "mix_weight_a": 0.7,
+      "mix_weight_b": 0.3,
+      "val_accuracy": 0.9692,
+      "val_f1_macro": 0.9514,
+      "val_false_alarm_rate": 0.016344
+    },
+    {
+      "mix_weight_a": 0.8,
+      "mix_weight_b": 0.2,
+      "val_accuracy": 0.969,
+      "val_f1_macro": 0.9512,
+      "val_false_alarm_rate": 0.017428
+    },
+    {
+      "mix_weight_a": 0.9,
+      "mix_weight_b": 0.1,
+      "val_accuracy": 0.9686,
+      "val_f1_macro": 0.9508,
+      "val_false_alarm_rate": 0.018139
+    },
+    {
+      "mix_weight_a": 1.0,
+      "mix_weight_b": 0.0,
+      "val_accuracy": 0.9681,
+      "val_f1_macro": 0.9507,
+      "val_false_alarm_rate": 0.019485
+    }
+  ]
+}
